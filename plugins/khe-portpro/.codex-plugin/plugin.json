@@ -1,9 +1,12 @@
 {
   "name": "khe-portpro",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Connect to PortPro with your KHE staff account.",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "KHE PortPro"
+    "displayName": "KHE PortPro",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "brandColor": "#D73E19"
   }
 }

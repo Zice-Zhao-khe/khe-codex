@@ -1,7 +1,12 @@
 {
   "name": "khe-quotation",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Connect to the KHE Quotation MCP with your KHE staff account.",
   "mcpServers": "./.mcp.json",
-  "interface": { "displayName": "KHE Quotation" }
+  "interface": {
+    "displayName": "KHE Quotation",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "brandColor": "#2442C4"
+  }
 }
