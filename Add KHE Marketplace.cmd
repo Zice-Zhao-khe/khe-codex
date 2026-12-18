@@ -16,8 +16,9 @@ set "ROOT=%CODEX_HOME%"
 if not defined ROOT set "ROOT=%USERPROFILE%\.codex"
 set "CACHE=%ROOT%\.tmp\marketplaces\khe-marketplace"
 if not exist "%CACHE%\.git" goto register
-git.exe -C "%CACHE%" remote get-url origin | findstr.exe /L /X /C:"%OLD%" >nul
-if errorlevel 1 goto register
+set "SOURCE="
+for /f "delims=" %%U in ('git.exe -C "%CACHE%" remote get-url origin') do set "SOURCE=%%U"
+if not "%SOURCE%"=="%OLD%" goto register
 choice /M "Replace the old private KHE catalog with the public catalog"
 if not errorlevel 1 exit /b 1
 if errorlevel 2 exit /b 0
