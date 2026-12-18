@@ -1,9 +1,12 @@
 {
   "name": "khe-extensiv",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Connect to Extensiv with your KHE staff account.",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "KHE Extensiv"
+    "displayName": "KHE Extensiv",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "brandColor": "#5928BD"
   }
 }
