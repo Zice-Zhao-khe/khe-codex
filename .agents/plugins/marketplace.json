@@ -1,0 +1,36 @@
+{
+  "name": "khe-marketplace",
+  "interface": {
+    "displayName": "KHE Marketplace"
+  },
+  "plugins": [
+    {
+      "name": "khe-quotation",
+      "source": {
+        "source": "local",
+        "path": "./plugins/khe-quotation"
+      }
+    },
+    {
+      "name": "khe-invoice",
+      "source": {
+        "source": "local",
+        "path": "./plugins/khe-invoice"
+      }
+    },
+    {
+      "name": "khe-portpro",
+      "source": {
+        "source": "local",
+        "path": "./plugins/khe-portpro"
+      }
+    },
+    {
+      "name": "khe-extensiv",
+      "source": {
+        "source": "local",
+        "path": "./plugins/khe-extensiv"
+      }
+    }
+  ]
+}

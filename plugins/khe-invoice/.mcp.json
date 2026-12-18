@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "khe_billing": {
+      "type": "http",
+      "url": "https://operations-mcp.kairharborexpress.com/mcp/billing",
+      "oauth": {
+        "clientId": "5b301917-6d6e-4391-bdfb-754391a0346d",
+        "callbackPort": 18768,
+        "callbackUrl": "http://127.0.0.1:18768/callback"
+      }
+    }
+  }
+}

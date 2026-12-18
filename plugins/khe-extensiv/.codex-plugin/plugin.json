@@ -1,0 +1,9 @@
+{
+  "name": "khe-extensiv",
+  "version": "1.0.0",
+  "description": "Connect to Extensiv with your KHE staff account.",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "KHE Extensiv"
+  }
+}
