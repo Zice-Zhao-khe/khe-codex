@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "khe_extensiv": {
+      "type": "http",
+      "url": "https://operations-mcp.kairharborexpress.com/mcp/extensiv",
+      "oauth": {
+        "clientId": "a82d3bf5-484f-4f60-a5fd-09738004b09b",
+        "callbackPort": 18767,
+        "callbackUrl": "http://127.0.0.1:18767/callback"
+      }
+    }
+  }
+}

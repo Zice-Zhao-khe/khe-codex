@@ -1,0 +1,9 @@
+{
+  "name": "khe-portpro",
+  "version": "1.0.0",
+  "description": "Connect to PortPro with your KHE staff account.",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "KHE PortPro"
+  }
+}

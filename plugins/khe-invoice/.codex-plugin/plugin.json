@@ -1,0 +1,10 @@
+{
+  "name": "khe-invoice",
+  "version": "1.0.0",
+  "description": "Review warehouse and transportation charges and prepare QuickBooks invoice drafts.",
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "KHE Invoice"
+  }
+}
