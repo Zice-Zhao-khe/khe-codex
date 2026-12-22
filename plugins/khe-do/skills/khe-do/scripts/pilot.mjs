@@ -33,37 +33,40 @@ function parseTSV(text) {
   return records
 }
 
-function difference(source, saved) {
-  if (blank(source) && blank(saved)) return 'unchecked'
-  if (blank(source)) return 'missing-source'
-  if (blank(saved)) return 'missing-saved'
-  return String(source) === String(saved) ? 'matched' : 'mismatch'
-}
+import { required, prepare, check, warehouses, shortNumber } from './rules.mjs'
+import { helper, intake } from './review.mjs'
 
-function compare({ containers, rows, loads, routes, cc, complete }) {
+function compare({ containers, rows, loads, config={}, routes=config.routes ?? {}, cc=config.cc ?? '', complete }) {
   if (![containers, rows, loads].every(Array.isArray) || !containers.every(present)
       || !object(routes) || typeof cc !== 'string' || typeof complete !== 'boolean'
       || ![...rows,...loads].every(r => object(r) && present(r.container) && validFields(r.fields))
-      || !rows.every(r => present(r.row) || Number.isSafeInteger(r.row))) throw Error()
+      || !rows.every(r => (present(r.row) || Number.isSafeInteger(r.row))
+        && (r.approvedBlanks == null || Array.isArray(r.approvedBlanks)))) throw Error()
 
   const results = [], comparisons = [], previews = [], blocked = new Set()
   const totals = { matched:0, missing:0, ambiguous:0, duplicate:0, discrepancy:0, unchecked:0 }
   const scope = new Set(containers)
-  const sources = rows.filter(r => scope.has(r.container))
+  const sources = rows.filter(r => scope.has(r.container)).map(raw => ({...raw,raw,...prepare(raw,config)}))
   const groupKey = r => JSON.stringify([r.customer,r.warehouse])
   const record = (r,status,reason,identity={}) => {
     totals[status]++
+    identity.differences ??= []
+    identity.unverified ??= [reason]
+    if (identity.unverified.length && status !== 'unchecked') totals.unchecked++
     results.push({container:r.container,row:r.row,mbl:r.mbl,status,reason,...identity})
     if (status !== 'matched') blocked.add(groupKey(r))
   }
   for (const r of sources) {
     const candidates = loads.filter(l => l.container === r.container)
-    const hits = candidates.filter(l => l.mbl === r.mbl)
+    const exact = candidates.filter(l => l.mbl === r.mbl)
+    const known = r.fields.loadNumber
+    const identified = exact.filter(l => present(known) && [l.load,shortNumber(l.load)].includes(known))
+    const hits = identified.length ? identified : exact
     if (containers.indexOf(r.container) !== containers.lastIndexOf(r.container)) {
       record(r,'duplicate','repeated requested container')
       continue
     }
-    if (!present(r.mbl)) {
+    if (!present(r.mbl) || r.issues.includes('mbl')) {
       record(r,'unchecked','missing MBL')
       continue
     }
@@ -76,7 +79,7 @@ function compare({ containers, rows, loads, routes, cc, complete }) {
         'multiple saved matches',{loads:hits.map(l => l.load)})
       continue
     }
-    if (!complete || candidates.some(l => !present(l.mbl))) {
+    if ((!complete && !hits.length) || candidates.some(l => !present(l.mbl))) {
       record(r,'unchecked','incomplete lookup or identity')
       continue
     }
@@ -85,25 +88,37 @@ function compare({ containers, rows, loads, routes, cc, complete }) {
       record(r,'missing', candidates.length ? 'no exact MBL' : 'no saved container')
       continue
     }
-    const short = present(l.load) ? l.load.match(/M\d+$/)?.[0] ?? null : null
+    const short = shortNumber(l.load) ?? null
     const identity = {load:l.load,short}
     if (!short || loads.some(other => other !== l && other.load === l.load)) {
       record(r,short ? 'duplicate' : 'unchecked','invalid or reused load number',identity)
       continue
     }
-    const fields = [...new Set([...Object.keys(r.fields),...Object.keys(l.fields)])]
-    const pairs = [['container',r.container,l.container],['mbl',r.mbl,l.mbl],
-      ['customer',r.customer,l.customer],['warehouse',r.warehouse,l.warehouse],...fields.map(k => [k,
-        Object.hasOwn(r.fields,k) ? r.fields[k] : null,
-        Object.hasOwn(l.fields,k) ? l.fields[k] : null])]
-    const checks = pairs.map(([field,source,saved]) => ({
-      row:r.row,container:r.container,mbl:r.mbl,...identity,field,
-      source:source ?? null,saved:saved ?? null,type:difference(source,saved)
-    }))
+    const fields = [...new Set([...required,...Object.keys(r.raw.fields),...Object.keys(l.fields)])]
+    const checks = ['container','mbl','customer','warehouse',...fields].map(field => {
+      const top = ['container','mbl','customer','warehouse'].includes(field)
+      const source = (top ? r.raw : r.raw.fields)[field] ?? null
+      const expected = top ? r[field] ?? null : required.includes(field) ? r.fields[field] : source
+      const saved = field === 'loadNumber' && !Object.hasOwn(l.fields,field)
+        ? l.load : (top ? l : l.fields)[field] ?? null
+      let type = check(field,expected,saved,r,l.load)
+      if ((blank(source) && !r.approvedBlanks?.includes(field)) || (r.uncertain === true && field === 'loadNumber')) type = 'unverified'
+      let notes
+      if (type === 'unverified') {
+        notes = blank(source) ? 'missing source evidence' : saved == null ? 'missing saved evidence' :
+          r.issues.includes(field) ? 'unresolved source rule or selection' : 'unknown or uncertain value'
+      }
+      if (type === 'approved-blank') notes = 'row-specific approval'
+      return {row:r.row,container:r.container,mbl:r.mbl,...identity,field,source,expected,saved,type,notes}
+    })
     comparisons.push(...checks)
-    const differs = checks.some(c => !['matched','unchecked'].includes(c.type))
-    const unchecked = !present(r.warehouse) || !present(l.warehouse) || !present(r.customer) || !present(l.customer) || !fields.length || checks.some(c => c.type === 'unchecked')
-    record(r, differs ? 'discrepancy' : unchecked ? 'unchecked' : 'matched',undefined,identity)
+    const differences = checks.filter(c => ['mismatch','missing-saved'].includes(c.type)).map(c => c.field)
+    const unverified = checks.filter(c => c.type === 'unverified').map(c => c.field)
+    if (!complete) unverified.push('incomplete lookup')
+    if (r.issues.includes('stopOff')) unverified.push('stopOff')
+    if (r.review || r.duplicateWarning || r.uncertain) unverified.push('review required')
+    record(r,differences.length ? 'discrepancy' : unverified.length ? 'unchecked' : 'matched',
+      undefined,{...identity,differences,unverified})
   }
   for (const container of scope) {
     if (!sources.some(r => r.container === container))
@@ -115,7 +130,9 @@ function compare({ containers, rows, loads, routes, cc, complete }) {
   sources.forEach((r,i) => {
     const key = groupKey(r)
     const {warehouse,customer,mbl} = r
-    if (blocked.has(key) || !['250','851','2200','20250'].includes(warehouse)
+    if (blocked.has(key) || !warehouses.includes(warehouse)
+        || [r.raw.customer,r.stopOff].some(v => config.direct?.includes(String(v).trim().toUpperCase()))
+        || (config.routes && routes[warehouse] !== config.routes[warehouse]) || (config.cc && cc !== config.cc)
         || !Object.hasOwn(routes,warehouse) || !mailbox(routes[warehouse]) || !mailbox(cc)) return
     if (!groups.has(key)) {
       const group = {customer,warehouse,to:routes[warehouse],cc,mbls:[],rows:[]}
@@ -125,14 +142,28 @@ function compare({ containers, rows, loads, routes, cc, complete }) {
     const group = groups.get(key)
     if (!group.mbls.includes(mbl)) group.mbls.push(mbl)
     group.mblCount = group.mbls.length
-    group.rows.push({...r,load:results[i].load,short:results[i].short})
+    group.containerCount = group.rows.length + 1
+    group.subjectCount = 'NEW DO ' + group.mblCount
+    group.rows.push({...r.raw,load:results[i].load,short:results[i].short})
   })
-  return {complete,totals,results,comparisons,previews}
+  totals.total = results.length
+  totals.approvedBlanks = comparisons.filter(c => c.type === 'approved-blank').length
+  totals.differenceFields = results.reduce((n,r) => n+r.differences.length,0)
+  totals.unverified = totals.unchecked
+  const differences = comparisons.filter(c => ['mismatch','missing-saved'].includes(c.type))
+  const unverified = results.filter(r => r.unverified.length)
+  return {differences,unverified,complete,totals,results,comparisons,previews}
 }
 
 try {
   const input = JSON.parse(readFileSync(0,'utf8').replace(/^\uFEFF/,''))
-  console.log(JSON.stringify(typeof input.tsv === 'string' ? {records:parseTSV(input.tsv)} : compare(input)))
+  let result
+  if (input.stopped === true) result = {decision:'paused'}
+  else if (typeof input.tsv === 'string') {
+    const records = parseTSV(input.tsv)
+    result = input.mode === 'intake' ? intake(records,input.firstRow) : {records}
+  } else result = input.mode ? helper(input) : compare(input)
+  console.log(JSON.stringify(result))
 } catch {
   console.error('Invalid pilot JSON, fields or TSV quoting')
   process.exitCode = 1
