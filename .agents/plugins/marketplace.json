@@ -5,6 +5,13 @@
   },
   "plugins": [
     {
+      "name": "khe-do",
+      "source": {
+        "source": "local",
+        "path": "./plugins/khe-do"
+      }
+    },
+    {
       "name": "khe-quotation",
       "source": {
         "source": "local",
