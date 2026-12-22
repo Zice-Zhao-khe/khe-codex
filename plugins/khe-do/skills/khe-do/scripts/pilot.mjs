@@ -35,6 +35,7 @@ function parseTSV(text) {
 
 import { required, prepare, check, warehouses, shortNumber } from './rules.mjs'
 import { helper, intake } from './review.mjs'
+import { reconcile } from './batch.mjs'
 
 function compare({ containers, rows, loads, config={}, routes=config.routes ?? {}, cc=config.cc ?? '', complete }) {
   if (![containers, rows, loads].every(Array.isArray) || !containers.every(present)
@@ -102,13 +103,14 @@ function compare({ containers, rows, loads, config={}, routes=config.routes ?? {
       const saved = field === 'loadNumber' && !Object.hasOwn(l.fields,field)
         ? l.load : (top ? l : l.fields)[field] ?? null
       let type = check(field,expected,saved,r,l.load)
-      if ((blank(source) && !r.approvedBlanks?.includes(field)) || (r.uncertain === true && field === 'loadNumber')) type = 'unverified'
+      if (r.uncertain === true && field === 'loadNumber') type = 'unverified'
       let notes
       if (type === 'unverified') {
         notes = blank(source) ? 'missing source evidence' : saved == null ? 'missing saved evidence' :
           r.issues.includes(field) ? 'unresolved source rule or selection' : 'unknown or uncertain value'
       }
       if (type === 'approved-blank') notes = 'row-specific approval'
+      else if (blank(source) && !blank(expected) && type !== 'unverified') notes = 'derived from source rules'
       return {row:r.row,container:r.container,mbl:r.mbl,...identity,field,source,expected,saved,type,notes}
     })
     comparisons.push(...checks)
@@ -159,6 +161,7 @@ try {
   const input = JSON.parse(readFileSync(0,'utf8').replace(/^\uFEFF/,''))
   let result
   if (input.stopped === true) result = {decision:'paused'}
+  else if (input.mode === 'batch') result = reconcile(input)
   else if (typeof input.tsv === 'string') {
     const records = parseTSV(input.tsv)
     result = input.mode === 'intake' ? intake(records,input.firstRow) : {records}

@@ -1,6 +1,7 @@
 import {prepare,blank,shortNumber} from './rules.mjs'
 
 const normalized = v => String(v ?? '').trim().toUpperCase()
+const receipt = v => typeof v === 'string' && !blank(v) && !['FALSE','UNKNOWN','NULL','N/A'].includes(normalized(v))
 const identity = r => !blank(r.container) && !blank(r.mbl) && r.container === r.target?.container && r.mbl === r.target?.mbl
 
 function cell(r,mode) {
@@ -49,16 +50,21 @@ function status(r) {
     if (r.dateConflict === true) result.verify.push('Conflicting dates')
   }
   if (state === 'NOT FOUND') result.decision = 'skip'
-  if (!['ON VESSEL','OV','NOT AVAILABLE'].includes(state)) return result
   result.evidence = r.holds ?? null
-  if (!time || !Array.isArray(r.holds)) return {...result,decision:'unverified'}
-  const holds = r.holds.filter(h => normalized(h.status) !== 'RELEASED')
-  if (holds.some(h => blank(h.name) || normalized(h.status) !== 'ACTIVE')) return {...result,decision:'unverified'}
-  result.active = holds.map(h => h.name)
+  const holds = Array.isArray(r.holds) ? r.holds : []
+  const named = h => typeof h?.name === 'string' && !blank(h.name)
+  result.active = holds.filter(h => named(h) && normalized(h.status) === 'ACTIVE').map(h => h.name)
+  const unclear = holds.some(h => !named(h) || !['ACTIVE','RELEASED'].includes(normalized(h.status)))
+  if (!['ON VESSEL','OV','NOT AVAILABLE'].includes(state)) {
+    if (unclear || !state || state === 'UNKNOWN') result.decision = 'unverified'
+    return result
+  }
+  if (!time || unclear || !Array.isArray(r.holds)) return {...result,decision:'unverified'}
   if (state === 'NOT AVAILABLE') result.suggestion = 'UNKNOWN YARD LOCATION'
   else {
-    result.suggestion = time+' OV, '+(holds.length ? result.active.join(', ')+' hold' : 'FULLY RLSE')
-    result.font = holds.length ? '#FF0000' : '#FF69B4'
+    if (!result.active.length && r.holdsComplete !== true) return {...result,decision:'unverified'}
+    result.suggestion = time+' OV, '+(result.active.length ? result.active.join(', ')+' hold' : 'FULLY RLSE')
+    result.font = result.active.length ? '#FF0000' : '#FF69B4'
   }
   return result
 }
@@ -77,7 +83,7 @@ export function helper({mode,rows,config={},stopped=false}) {
     const totals = {total:rows.length}
     const stages = ['created','skipped','compared','corrected','backfilled','drafted','sent']
     for (const stage of stages) {
-      const confirmed = rows.filter(r => r[stage] === true && !blank(r.receipts?.[stage]))
+      const confirmed = rows.filter(r => r[stage] === true && receipt(r.receipts?.[stage]))
       totals[stage] = confirmed.length
       totals[stage+'Unverified'] = rows.filter(r => r[stage] !== false).length-confirmed.length
     }
@@ -102,7 +108,7 @@ export function helper({mode,rows,config={},stopped=false}) {
       case 'billing': return {...id,...billing(r)}
       case 'recovery':
         return {...id,stage:r.stage,receipt:r.receipt,reason:r.reason,
-          decision:r.confirmed === true && !blank(r.receipt) ? 'already confirmed' : 'reconcile before retry'}
+          decision:r.confirmed === true && receipt(r.receipt) ? 'already confirmed' : 'reconcile before retry'}
       default: throw Error()
     }
   })

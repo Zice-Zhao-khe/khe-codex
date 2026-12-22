@@ -1,7 +1,7 @@
 {
   "name": "khe-do",
-  "version": "1.0.0-rc.2",
-  "description": "Compare delivery orders with saved loads and preview verified notification groups locally.",
+  "version": "1.0.0-rc.3",
+  "description": "Reconcile delivery order documents, compare saved loads and preview notification groups locally.",
   "skills": "./skills/",
   "interface": { "displayName": "KHE DO" }
 }

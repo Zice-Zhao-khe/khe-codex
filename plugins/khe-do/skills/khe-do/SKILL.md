@@ -1,6 +1,6 @@
 ---
 name: khe-do
-description: Review delivery order intake, prepare value-only plans, compare confirmed PortPro loads and preview NEW DO groups. Read only.
+description: Reconcile Esther’s multi-email delivery orders or review Jason’s Sheet intake, PortPro comparisons and NEW DO groups. Read only.
 ---
 
 Record the batch, workbook, tab, range, count, permitted stages, fields, existing
@@ -15,7 +15,46 @@ JSON result on stdout. Use only the requested stage and disclose only its result
 
     node scripts/pilot.mjs
 
-## Intake and preparation (S01–S06)
+## Esther’s document batch
+
+Run independently of Jason’s Sheet stages. Inventory every designated message,
+follow-up, attachment, revision and page. Keep originals and cite the page or
+cell for every observation. Verify links in the documents before assigning
+container IDs. Leave unresolved evidence unlinked. Never spread booking totals
+across boxes or infer a master bill from a house bill.
+
+    {mode:"batch", emails:string[], expected:{emails,bols,containers},
+     complete:boolean, lookupComplete:boolean,
+     rows:{email,source,version,locator,kind,container,booking?,mbl?,hbl?,order?,
+           load?,fields?,disputed,duplicateWarning?,uncertain?}[],
+     loads:{container,mbl,load,booking?,hbl?,order?}[]}
+
+Use exact canonical strings, one observation per container and source location.
+Use a unique message ID for email. Use disputed:false only for confirmed scope.
+Use kind "bol" only for an actual bill showing the container and master bill.
+Use "index", "booking" or "email" for supporting observations. Compare IDs
+ignoring case and whitespace while retaining originals. Exclude disputed:true
+extras from accepted bill and container counts and review them separately.
+Count distinct messages across the full inventory. For example, check 11 messages, 10 master bills
+and 42 containers only when those are the agreed counts. Mark complete only
+after reviewing every document and resolving coverage. Set lookupComplete
+only after a separately permitted read of all relevant PortPro pages. Omit
+loads for unchecked scope. An empty array requires a verified empty result.
+
+Review issues, unlinked evidence, uncovered emails, extra loads and each
+container’s problems, citations and saved matches. Reconcile conflicting
+versions manually. A new candidate is an identity preview only. Verify all
+required cargo, customer, stop and provider fields before any further stage.
+For OpenRoad, review one import load per container with linked full delivery
+and empty return. Keep gross, tare and aggregate weight separate, terminal ETA
+distinct from appointments and actual events, terminal LFD distinct from per
+diem. Preserve unmapped fields and manual cells. Use sheet only with separately
+verified mappings and targets. If PortPro succeeded and Sheet work failed,
+reconcile the receipt and resume only the Sheet review. Time document intake,
+lookup and preview separately from any later execution. Report measured elapsed
+time and unresolved work against the one-minute goal.
+
+## Jason’s intake and preparation (S01–S06)
 
 Pass {tsv:string} for lossless records or add mode "intake" and firstRow
 (the first data row number) for a header-led Sheet. Verify the source version,
@@ -38,7 +77,8 @@ against authorized choices. Never derive recipients from historical email.
   arrays for customer, commodity, ssl, pickupAddress and deliveryAddress.
   Require unique existing choices. Report unmatched commodities and unclear
   carriers. No approximate choices, new master data or inferred prefixes.
-  Verify exact service type independently. Confirm size and type separately.
+  Explicit LIVE or DROP selects the template. Require independent evidence
+  for the exact PortPro service type. Confirm size and type separately.
   Resolve conflicting LIVE and DROP. Review reference against MBL and pickup
   against its last four characters (five for ITS). Use confirmed pounds.
 - Skip existing numbers and duplicateWarning rows in create-missing scope.
@@ -75,9 +115,11 @@ Use null for unknown, "" for a verified empty value, and approvedBlanks as a
 row-specific array of explicitly exempt field names. Preserve original text.
 Provide loadNumber as the Sheet short or full number and the actual saved
 number (defaults to load when omitted on the saved side). Supply confirmed
-selected SSL and persisted ETA. Normalize equivalent units and date formats
-before comparison, retaining originals separately. Missing evidence stays
-unverified even when preparation offers a default.
+selected SSL and persisted ETA. Use YYYY-MM-DD or M/D/YYYY for dates. Preserve
+timestamps separately and verify the relevant calendar day before input.
+Never infer a year. Normalize equivalent units with original evidence retained.
+Review derived expectations alongside raw values. Only literal empty strings
+on both sides qualify for approved blanks. Null never proves an empty cell.
 
 Report totals.total, matched, discrepancy, differenceFields and unverified.
 Discrepancy and unverified counts overlap. Show comparisons with original,
@@ -97,13 +139,15 @@ or sends result from these previews.
 ## Backfill, recovery and handoff (S08, S11)
 
 - backfill uses sheet inputs with header PORT PRO#, confirmed:true and the
-  verified full load instead of value. Review each M short number as text.
+  verified full load instead of value. Supply a prefix before the M and digits
+  with only letters, digits, underscores or hyphens. Review the suffix as text.
   Recheck scope, conflicts and receipts. Never report a plan as applied.
 - stopped:true pauses processing. recovery takes stage, reason, confirmed and
   receipt per record. Report failed steps and reconcile unknown results first.
 - handoff takes one row per work item with boolean created, skipped, compared,
   corrected, backfilled, drafted, sent and corresponding receipts keyed by stage.
-  False means confirmed absent. Run separately for order and group populations.
+  Use verified nonempty string receipt IDs or links for handoff and recovery.
+  A false stage means confirmed absent. Run separately for order and group populations.
   Include pending rows, blank reasons, actual ranges, group counts and delivery
   evidence in the handoff. Never treat missing receipts as success.
 
@@ -116,9 +160,12 @@ and unique true and target.container for confirmed results.
   and verify unreadable cells. Only query empty strings with a container.
   Include target.mbl, raw status, queriedAt with UTC offset, terminal, eta,
   load, portLfd, gate, dateConflict and holds as {name,status} entries.
-  Use ACTIVE or RELEASED only with evidence. An empty array means a successful
-  observation with no visible holds. Missing individual carrier fields do not
-  prove terminal release. Preserve raw evidence. Report Available and Terminated
+  Use named ACTIVE or RELEASED entries only with evidence. Set holdsComplete
+  true only after verifying all applicable hold sources. Only confirmed OV
+  with complete coverage and no active holds supports the worksheet shorthand
+  FULLY RLSE. It never proves operational release. Not discharged alone does
+  not prove OV. Review unknown states manually and retain active holds across
+  statuses. Preserve raw evidence. Report Available and Terminated
   separately. Return the English Available and Outgated report for review,
   including missing dates and gate conflicts. Font colors are suggestions only.
 - billing requires actualColor and requiredColor when colorRequired is true.

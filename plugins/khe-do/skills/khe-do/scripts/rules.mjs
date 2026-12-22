@@ -3,7 +3,17 @@ export const warehouses = ['250','851','2200','20250']
 export const blank = v => v == null || String(v).trim() === ''
 const upper = v => String(v ?? '').trim().toUpperCase()
 const lookup = (map,key) => Object.hasOwn(map ?? {},upper(key)) ? map[upper(key)] : undefined
-export const shortNumber = v => typeof v === 'string' ? v.match(/M\d+$/)?.[0] : undefined
+export const shortNumber = v => typeof v === 'string' ? v.match(/^[A-Za-z0-9][A-Za-z0-9_-]*(M\d+)$/)?.[1] : undefined
+
+function calendar(value) {
+  const iso = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(value)
+  const us = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value)
+  if (!iso && !us) return null
+  const [y,m,d] = (iso ? iso.slice(1) : [us[3],us[1],us[2]]).map(Number)
+  const date = new Date(Date.UTC(y,m-1,d))
+  return date.getUTCFullYear() === y && date.getUTCMonth() === m-1 && date.getUTCDate() === d
+    ? date.getTime() : null
+}
 const unknown = v => blank(v) || /^(TBA|TBD|UNKNOWN|N\/A)$/i.test(String(v).trim())
 
 function equipment(value) {
@@ -24,7 +34,10 @@ export function prepare(r,c={}) {
   for (const [field,key] of [['pickupAddress',f.terminal],['deliveryAddress',stop]]) {
     if (c.ambiguous?.includes(upper(key)) && blank(f[field])) issues.push(field)
     const mapped = address(key) ?? (/^TB[AD]$/.test(upper(key)) && r.pendingApproved === true ? c.pending : undefined)
-    if (mapped) f[field] = mapped
+    if (mapped && (!unknown(key) || (r.pendingApproved === true && /^TB[AD]$/.test(upper(key))))) {
+      if (!blank(f[field]) && f[field] !== mapped) issues.push(field)
+      f[field] = mapped
+    }
     if (/^TB[AD]$/.test(upper(key)) && r.pendingApproved !== true) issues.push(field)
   }
   f.commodity = lookup(c.commodities,r.customer) ?? f.commodity
@@ -60,11 +73,11 @@ export function prepare(r,c={}) {
   }
   for (const field of required) {
     if (field === 'loadNumber') continue
-    if (unknown(f[field]) && !(blank(f[field]) && r.approvedBlanks?.includes(field))) issues.push(field)
+    if (unknown(f[field]) && !(f[field] === '' && r.approvedBlanks?.includes(field))) issues.push(field)
   }
   if (!blank(f.pieces) && !/^\d+$/.test(f.pieces)) issues.push('pieces')
   if (!blank(f.pounds) && !/^\d+(\.\d+)?$/.test(f.pounds)) issues.push('pounds')
-  if (!blank(f.eta) && !/^(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}\/\d{1,2}\/\d{2,4})(?:[T ].*)?$/.test(f.eta)) issues.push('eta')
+  if (!blank(f.eta) && calendar(f.eta) == null) issues.push('eta')
   if (r.review) issues.push('source')
   const box = equipment(f.equipment)
   if (!blank(f.equipment) && !box) issues.push('equipment')
@@ -84,13 +97,15 @@ export function check(field,source,saved,r,load) {
     if (blank(source) || blank(saved)) return 'unverified'
     return [load,shortNumber(load)].includes(source) && [load,shortNumber(load)].includes(saved) ? 'matched' : 'mismatch'
   }
-  if (required.includes(field) && r.approvedBlanks?.includes(field) && blank(source)) {
-    if (saved == null) return 'unverified'
-    return blank(saved) ? 'approved-blank' : 'mismatch'
+  if (required.includes(field) && r.approvedBlanks?.includes(field) && source === '') {
+    if (saved === '') return 'approved-blank'
+    return unknown(saved) ? 'unverified' : 'mismatch'
   }
   if (unknown(source) || saved == null) return 'unverified'
   if (blank(saved)) return 'missing-saved'
   if (unknown(saved)) return 'unverified'
+  if (field === 'eta') return calendar(saved) == null ? 'unverified' :
+    calendar(source) === calendar(saved) ? 'matched' : 'mismatch'
   if (field === 'commodity') return String(source).toLowerCase() === String(saved).toLowerCase() ? 'matched' : 'mismatch'
   if (field === 'equipment' && equipment(saved)) return JSON.stringify(equipment(source)) === JSON.stringify(equipment(saved)) ? 'matched' : 'mismatch'
   return String(source) === String(saved) ? 'matched' : 'mismatch'
