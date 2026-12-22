@@ -24,7 +24,7 @@ For comparison supply the following shape.
       containers: string[],
       rows: {container:string,row:string|number,mbl:string,customer:string,
              warehouse:string,fields:Record<string,scalar>}[],
-      loads: {container:string,load:string,mbl:string,customer:string,
+      loads: {container:string,load:string,mbl:string,customer:string,warehouse:string,
               fields:Record<string,scalar>}[],
       routes: Record<string,string>, cc:string, complete:boolean
     }
@@ -46,7 +46,7 @@ its final four characters (five at ITS). Record approved blank exceptions
 separately and omit only those keys on both sides.
 
 Review totals and results by source row, including missing requested containers.
-Only exact container and MBL pairs qualify. The short number is the terminal M
+Request each container once. Only exact container and MBL pairs qualify. Read the saved warehouse independently and require matching top-level warehouse codes. The short number is the terminal M
 and digits. Inspect comparisons for source, saved and type. Both blank means
 unchecked. A matched result covers only supplied fields. Never claim a clean
 comparison for unchecked evidence.

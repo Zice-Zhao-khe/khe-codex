@@ -59,6 +59,10 @@ function compare({ containers, rows, loads, routes, cc, complete }) {
   for (const r of sources) {
     const candidates = loads.filter(l => l.container === r.container)
     const hits = candidates.filter(l => l.mbl === r.mbl)
+    if (containers.indexOf(r.container) !== containers.lastIndexOf(r.container)) {
+      record(r,'duplicate','repeated requested container')
+      continue
+    }
     if (!present(r.mbl)) {
       record(r,'unchecked','missing MBL')
       continue
@@ -89,7 +93,7 @@ function compare({ containers, rows, loads, routes, cc, complete }) {
     }
     const fields = [...new Set([...Object.keys(r.fields),...Object.keys(l.fields)])]
     const pairs = [['container',r.container,l.container],['mbl',r.mbl,l.mbl],
-      ['customer',r.customer,l.customer],...fields.map(k => [k,
+      ['customer',r.customer,l.customer],['warehouse',r.warehouse,l.warehouse],...fields.map(k => [k,
         Object.hasOwn(r.fields,k) ? r.fields[k] : null,
         Object.hasOwn(l.fields,k) ? l.fields[k] : null])]
     const checks = pairs.map(([field,source,saved]) => ({
@@ -98,7 +102,7 @@ function compare({ containers, rows, loads, routes, cc, complete }) {
     }))
     comparisons.push(...checks)
     const differs = checks.some(c => !['matched','unchecked'].includes(c.type))
-    const unchecked = !present(r.customer) || !present(l.customer) || !fields.length || checks.some(c => c.type === 'unchecked')
+    const unchecked = !present(r.warehouse) || !present(l.warehouse) || !present(r.customer) || !present(l.customer) || !fields.length || checks.some(c => c.type === 'unchecked')
     record(r, differs ? 'discrepancy' : unchecked ? 'unchecked' : 'matched',undefined,identity)
   }
   for (const container of scope) {
