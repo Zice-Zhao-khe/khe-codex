@@ -25,10 +25,14 @@ between services, users' local files or other stores.
 
 Compare wording, meaning and scope against current active and pending entries.
 Skip duplicates. Check history before reopening a dismissed suggestion. For a new safe rule call record_skill_learning({rule,scope,intent,base_revision})
-using minimal generalized wording, the narrowest supported scope and the latest
-integer revision. Leave actor and time to the server. Use "explicit" for a
+using a generalized rule (up to 320 characters), a stable scope string for one
+decision (up to 64 characters) and the latest integer revision. For example,
+use quotation:review:storage-unit. Only one active rule is allowed per
+normalized scope. Reuse the existing scope for corrections and replacements.
+Never rename it to avoid a conflict. Leave actor and time to the server.
+Use "explicit" for a
 direct standing instruction or clear reusable staff rule without conflict
-(auto-active). For inferred or ambiguous practice use "observation", and for
+(auto-active only for unoccupied scopes). For inferred or ambiguous practice use "observation", and for
 incompatible guidance use "conflict" even if explicit. Save these as pending
 immediately before asking about the exact wording and any proposed replacement.
 Never auto-promote, even on repetition. Report only verified server status.
