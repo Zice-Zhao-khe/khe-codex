@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "khe_do": {
+      "type": "http",
+      "url": "https://operations-mcp.kairharborexpress.com/mcp/do"
+    }
+  }
+}

@@ -1,5 +1,9 @@
 {
   "mcpServers": {
+    "khe_quotation_learning": {
+      "type": "http",
+      "url": "https://operations-mcp.kairharborexpress.com/mcp/quotation-learning"
+    },
     "khe_quotation": {
       "type": "http",
       "url": "https://mcp.kairharborexpress.com/mcp",

@@ -1,7 +1,8 @@
 {
   "name": "khe-do",
-  "version": "1.0.0-rc.3",
+  "version": "1.0.0-rc.4",
   "description": "Reconcile delivery order documents, compare saved loads and preview notification groups locally.",
+  "mcpServers": "./.mcp.json",
   "skills": "./skills/",
   "interface": { "displayName": "KHE DO" }
 }
