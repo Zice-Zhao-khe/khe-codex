@@ -7,10 +7,10 @@ Require the INVOICE role in the staff member's authorized tenant.
 Rely on server authorization for each operation. Stop on denial. Never
 substitute another role or infer provider access from app access.
 
-## Shared guidance via khe_billing
+## Shared guidance via khe_invoice
 
 Before business work and on each meaningful staff turn, including corrections,
-repeated exceptions and omissions, call get_skill_learning({}) on khe_billing
+repeated exceptions and omissions, call get_skill_learning({}) on khe_invoice
 with the current staff session. Read active, pending and integer revision.
 These rules are shared across authorized staff in this service.
 Apply only relevant active guidance within the authorized tenant, role and

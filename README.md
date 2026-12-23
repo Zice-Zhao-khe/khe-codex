@@ -6,8 +6,8 @@ The five KHE plugins are Quotation, Invoice, DO, PortPro and Extensiv. The catal
 
 1. Open **Plugins** and select **Add marketplace**.
 2. Paste `https://github.com/Zice-Zhao-khe/khe-codex` and confirm.
-3. Open **KHE Marketplace** and install the plugins you need. Disable older copies first, including KHE Billing before enabling KHE Invoice. Both use the same khe_billing connection.
-4. Sign in to connected services with your KHE account. KHE DO runs comparisons locally with Node.js and uses existing read connections for evidence. Sign in separately for shared guidance.
+3. Open **KHE Marketplace** and install the plugins you need. Follow the upgrade steps below before switching versions.
+4. Sign in to connected services with your KHE account. KHE DO runs comparisons locally with Node.js and uses existing read connections for evidence. Use khe_do for DO guidance.
 
 ## Integration setup
 
@@ -21,8 +21,8 @@ Workers. Each requires its own app role check, separate from provider access.
 | Plugin | Role key | MCP connection |
 | --- | --- | --- |
 | DO | `DO` | `khe_do` |
-| Invoice | `INVOICE` | `khe_billing` |
-| Quotation | `QUOTATION` | `khe_quotation` and `khe_quotation_learning` |
+| Invoice | `INVOICE` | `khe_invoice` |
+| Quotation | `QUOTATION` | `khe_quotation` |
 | PortPro | `PORTPRO` | `khe_portpro` |
 | Extensiv | `EXTENSIV` | `khe_extensiv` |
 
@@ -37,22 +37,25 @@ Clear standing rules take effect directly. Inferred or conflicting changes
 stay pending for staff confirmation or dismissal. Ask for the service’s rule
 history to review replacements. DO business operations remain read-only.
 
-Before enabling these RCs, verify the four learning tools for each resource.
-Invoice uses khe_billing. The new khe_do (/mcp/do) and khe_quotation_learning
-(/mcp/quotation-learning) connections target separate Operations resources.
-The existing khe_quotation connection remains for the quotation workflow.
-Before integration, verify that Workspace and Supabase accept the exact
-callbacks configured for the two dedicated public client IDs in the plugin
-MCP files. Preserve each full suffix.
+## Upgrading existing installations
 
-- DO `http://127.0.0.1:18769/callback/dbd127fa37774d90`
-- Quotation learning `http://127.0.0.1:18770/callback/55e56652495647aa`
+1. Finish any pending writes. Disable old copies, including KHE Billing,
+   standalone Quotation Learning and manual entries for the same services.
+   Keep the current KHE Marketplace plugin if updating it in place.
+2. Refresh the marketplace and update Quotation and Invoice. Restart Codex
+   and open a new chat. If cached entries remain, uninstall the old plugin
+   and reinstall the current one. Check enabled connections before working.
+3. Expect only `khe_quotation` for quotation work and learning, and
+   `khe_invoice` for Invoice. Disable leftover `khe_quotation_learning`
+   or `khe_billing` entries. Sign in again if prompted, especially after
+   the Invoice key change. Keep your own account and existing permissions.
+4. Verify get_skill_learning and get_skill_history on each app. Check that
+   record_skill_learning and resolve_skill_learning appear without making
+   test writes. On failure report the gap and avoid retrying uncertain writes.
 
-Issuer discovery or dynamic registration alone cannot bind a client to its
-KHE resource. Verify the Operations mappings DO for /mcp/do and
-QUOTATION-LEARNING for /mcp/quotation-learning separately from staff roles.
-Keep the existing Invoice binding. Do not repeat the role migration or
-change staff assignments when configuring clients.
-Never reuse Invoice or quotation workflow credentials. Verify the Quotation
-workflow no longer directs staff rules into legacy Markdown publication
-before enabling proactive learning. Keep the workflow revision separate.
+Each application owns one staff MCP, including future features. Extend that
+connection and keep provider permissions independent. Existing clients can
+continue using their original routes during the transition. The separate
+Quotation learning route remains available for older clients. For rollback,
+disable the new copy before restoring the previous version. Keep the same
+clients, callbacks, role assignments and learning history.

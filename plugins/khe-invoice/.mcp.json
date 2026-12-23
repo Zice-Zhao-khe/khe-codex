@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "khe_billing": {
+    "khe_invoice": {
       "type": "http",
       "url": "https://operations-mcp.kairharborexpress.com/mcp/billing",
       "oauth": {

@@ -1,14 +1,5 @@
 {
   "mcpServers": {
-    "khe_quotation_learning": {
-      "type": "http",
-      "url": "https://operations-mcp.kairharborexpress.com/mcp/quotation-learning",
-      "oauth": {
-        "clientId": "6a6e1eeb-59da-47d4-843f-ab09f14927ba",
-        "callbackUrl": "http://127.0.0.1:18770/callback/55e56652495647aa",
-        "callbackPort": 18770
-      }
-    },
     "khe_quotation": {
       "type": "http",
       "url": "https://mcp.kairharborexpress.com/mcp",

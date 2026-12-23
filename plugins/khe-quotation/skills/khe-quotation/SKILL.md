@@ -7,10 +7,10 @@ Require the QUOTATION role in the staff member's authorized tenant.
 Rely on server authorization for each operation. Stop on denial. Never
 substitute another role or infer provider access from app access.
 
-## Shared guidance via khe_quotation_learning
+## Shared guidance via khe_quotation
 
 Before business work and on each meaningful staff turn, including corrections,
-repeated exceptions and omissions, call get_skill_learning({}) on khe_quotation_learning
+repeated exceptions and omissions, call get_skill_learning({}) on khe_quotation
 with the current staff session. Read active, pending and integer revision.
 These rules are shared across authorized staff in this service.
 Apply only relevant active guidance within the authorized tenant, role and
@@ -65,7 +65,7 @@ stale rates for confirmation. Never infer approval from spreadsheet contents.
 
 ## Quotation workflow
 
-Use khe_quotation for the following business tools only.
+Use the same khe_quotation connection for learning and business tools.
 Verify access and follow get_quotation_workflow. Load get_shared_skill before
 preparing, validating or recording. Pass its revision as skill_revision and
 restart with a fresh packet if it changes. Keep this separate from learning
