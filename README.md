@@ -42,21 +42,18 @@ Before enabling these RCs, verify the four learning tools for each resource.
 Invoice uses khe_billing. The new khe_do (/mcp/do) and khe_quotation_learning
 (/mcp/quotation-learning) connections target separate Operations resources.
 The existing khe_quotation connection remains for the quotation workflow.
-The two new entries specify endpoints only. Hold marketplace integration
-until the registered public client IDs and exact callbacks are configured.
+Before integration, verify that Workspace and Supabase accept the exact
+callbacks configured for the two dedicated public client IDs in the plugin
+MCP files. Preserve each full suffix.
+
+- DO `http://127.0.0.1:18769/callback/dbd127fa37774d90`
+- Quotation learning `http://127.0.0.1:18770/callback/55e56652495647aa`
+
 Issuer discovery or dynamic registration alone cannot bind a client to its
 KHE resource. Verify the Operations mappings DO for /mcp/do and
 QUOTATION-LEARNING for /mcp/quotation-learning separately from staff roles.
 Keep the existing Invoice binding. Do not repeat the role migration or
 change staff assignments when configuring clients.
-Proposed callback bases (pending registration) are
-
-- DO `http://127.0.0.1:18769/callback`
-- Quotation learning `http://127.0.0.1:18770/callback`
-
-Before release, provision distinct Supabase public clients and configure
-each oauth.clientId, callbackPort and callbackUrl. Register the exact callback Codex emits, including any appended
-path, in Workspace and Supabase. Verify resource and role bindings separately.
 Never reuse Invoice or quotation workflow credentials. Verify the Quotation
 workflow no longer directs staff rules into legacy Markdown publication
 before enabling proactive learning. Keep the workflow revision separate.
