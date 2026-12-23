@@ -6,7 +6,7 @@ The five KHE plugins are Quotation, Invoice, DO, PortPro and Extensiv. The catal
 
 1. Install Git and the Codex CLI. No GitHub account is required.
 2. [Download the marketplace ZIP](https://github.com/Zice-Zhao-khe/khe-codex/archive/refs/heads/main.zip), extract it and run **Add KHE Marketplace.cmd**. Confirm the prompt to register the public source and check for updates at each Windows sign-in. Run this once even if you previously used a local ZIP or the private Git source.
-3. Open Plugins in Codex and select KHE Marketplace. Install only the plugins you need. KHE DO runs comparisons locally with Node.js and uses existing read connections for evidence. Sign in separately for shared guidance. Sign in to connected services using KHE. Disable older copies first, including KHE Billing before enabling KHE Invoice. Both use the same khe_billing connection. Verify the current application role before rollout.
+3. Open Plugins in Codex and select KHE Marketplace. Install only the plugins you need. KHE DO runs comparisons locally with Node.js and uses existing read connections for evidence. Sign in separately for shared guidance. Sign in to connected services using KHE. Disable older copies first, including KHE Billing before enabling KHE Invoice. Both use the same khe_billing connection. Invoice requires the `INVOICE` role.
 
 The installer uses the current Windows account. You can discard the extracted installer folder after a successful setup. To stop automatic updates, press Win+R, enter shell:startup and remove KHE Marketplace Update. If offline, retry the upgrade command below when connected. Restart Codex to load changes.
 
@@ -16,6 +16,20 @@ Use PortPro and Extensiv independently with their own API skills, tools and
 permissions. DO, Invoice and Quotation each handle their own Sheets procedures
 through the existing authorized connector. Only these three apps use learning
 Workers. Each requires its own app role check, separate from provider access.
+
+### Required application roles
+
+| Plugin | Role key | MCP connection |
+| --- | --- | --- |
+| DO | `DO` | `khe_do` |
+| Invoice | `INVOICE` | `khe_billing` |
+| Quotation | `QUOTATION` | `khe_quotation` and `khe_quotation_learning` |
+| PortPro | `PORTPRO` | `khe_portpro` |
+| Extensiv | `EXTENSIV` | `khe_extensiv` |
+
+Before rollout, verify these role keys on the servers. Installation grants no
+access. Keep existing OAuth audiences and client bindings, including the
+Invoice resource at `/mcp/billing`. Check each provider separately.
 
 ## Shared guidance
 

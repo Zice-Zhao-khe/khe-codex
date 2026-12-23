@@ -3,6 +3,10 @@ name: khe-quotation
 description: Research KHE rates, prepare or review quotations and manage shared quotation guidance.
 ---
 
+Require the QUOTATION role in the staff member's authorized tenant.
+Rely on server authorization for each operation. Stop on denial. Never
+substitute another role or infer provider access from app access.
+
 ## Shared guidance via khe_quotation_learning
 
 Before business work and on each meaningful staff turn, including corrections,

@@ -3,6 +3,10 @@ name: khe-invoice
 description: Prepare, reconcile, research or review KHE warehouse and transportation charges for QuickBooks and manage shared invoice guidance.
 ---
 
+Require the INVOICE role in the staff member's authorized tenant.
+Rely on server authorization for each operation. Stop on denial. Never
+substitute another role or infer provider access from app access.
+
 ## Shared guidance via khe_billing
 
 Before business work and on each meaningful staff turn, including corrections,

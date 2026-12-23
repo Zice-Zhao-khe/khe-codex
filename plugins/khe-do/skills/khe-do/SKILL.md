@@ -3,6 +3,10 @@ name: khe-do
 description: Reconcile Esther’s multi-email delivery orders or review Jason’s Sheet intake, PortPro comparisons and NEW DO groups. Read-only business review and shared DO guidance.
 ---
 
+Require the DO role in the staff member's authorized tenant.
+Rely on server authorization for each operation. Stop on denial. Never
+substitute another role or infer provider access from app access.
+
 ## Shared guidance via khe_do
 
 Before business work and on each meaningful staff turn, including corrections,
