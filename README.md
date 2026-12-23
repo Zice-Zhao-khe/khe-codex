@@ -33,7 +33,9 @@ Invoice resource at `/mcp/billing`. Check each provider separately.
 ## Shared guidance
 
 DO, Invoice and Quotation each share their own rules among authorized staff.
-Clear standing rules take effect directly. Inferred or conflicting changes
+Clear recurring corrections are recorded automatically, even for a single
+series with an end condition. A new uncontested rule takes effect directly.
+Fresh chats apply matching active formats silently within those limits. Inferred or conflicting changes
 stay pending for staff confirmation or dismissal. Ask for the service’s rule
 history to review replacements. DO business operations remain read-only.
 
@@ -42,7 +44,7 @@ history to review replacements. DO business operations remain read-only.
 1. Finish any pending writes. Disable old copies, including KHE Billing,
    standalone Quotation Learning and manual entries for the same services.
    Keep the current KHE Marketplace plugin if updating it in place.
-2. Refresh the marketplace and update Quotation and Invoice. Restart Codex
+2. Refresh the marketplace and update DO, Quotation and Invoice. Restart Codex
    and open a new chat. If cached entries remain, uninstall the old plugin
    and reinstall the current one. Check enabled connections before working.
 3. Expect only `khe_quotation` for quotation work and learning, and
