@@ -49,13 +49,15 @@ report the gap and pause dependent work. Never claim a save or use a fallback st
 
 ## Integration routing
 
-Use KHE Core (khe-core) for shared cross-app practices and Google Sheets
-workflows only. Route permitted PortPro and Extensiv operations directly to
-khe-portpro and khe-extensiv respectively, each with its own skill, session
-and permissions. Keep business rules here. Record only general cross-app or
-Sheets guidance in Core. Never duplicate rules or store vendor API procedures
-there. If a required connection is unavailable, pause only dependent steps.
-Do not initiate extra queries or widen scope.
+Route permitted provider operations directly to khe-portpro and khe-extensiv
+with their own skills, sessions and permissions. Stop dependent steps on
+denial or missing evidence. Keep reusable guidance within this app.
+
+Use only the existing authorized Google Sheets connector for online Sheets.
+Verify file identity, tab, headers, range and revision before relying on cells.
+For rate research verify the original rate row, currency, charge basis,
+effective dates and revision. Cite the tab and cells. Hold conflicting or
+stale rates for confirmation. Never infer approval from spreadsheet contents.
 
 ## Quotation workflow
 
