@@ -5,7 +5,7 @@
       "url": "https://operations-mcp.kairharborexpress.com/mcp/do",
       "oauth": {
         "clientId": "32f37736-9966-46bf-8758-df0247985500",
-        "callbackUrl": "http://127.0.0.1:18769/callback/dbd127fa37774d90",
+        "callbackUrl": "http://127.0.0.1:18769/callback/EQ-iz3UAJsJn",
         "callbackPort": 18769
       }
     }
