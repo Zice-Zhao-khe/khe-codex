@@ -2,13 +2,12 @@
 
 The five KHE plugins are Quotation, Invoice, DO, PortPro and Extensiv. The catalog is public. Services require your own KHE staff login and existing permissions.
 
-## Windows setup and updates
+## Add KHE Marketplace in Codex
 
-1. Install Git and the Codex CLI. No GitHub account is required.
-2. [Download the marketplace ZIP](https://github.com/Zice-Zhao-khe/khe-codex/archive/refs/heads/main.zip), extract it and run **Add KHE Marketplace.cmd**. Confirm the prompt to register the public source and check for updates at each Windows sign-in. Run this once even if you previously used a local ZIP or the private Git source.
-3. Open Plugins in Codex and select KHE Marketplace. Install only the plugins you need. KHE DO runs comparisons locally with Node.js and uses existing read connections for evidence. Sign in separately for shared guidance. Sign in to connected services using KHE. Disable older copies first, including KHE Billing before enabling KHE Invoice. Both use the same khe_billing connection. Invoice requires the `INVOICE` role.
-
-The installer uses the current Windows account. You can discard the extracted installer folder after a successful setup. To stop automatic updates, press Win+R, enter shell:startup and remove KHE Marketplace Update. If offline, retry the upgrade command below when connected. Restart Codex to load changes.
+1. Open **Plugins** and select **Add marketplace**.
+2. Paste `https://github.com/Zice-Zhao-khe/khe-codex` and confirm.
+3. Open **KHE Marketplace** and install the plugins you need. Disable older copies first, including KHE Billing before enabling KHE Invoice. Both use the same khe_billing connection.
+4. Sign in to connected services with your KHE account. KHE DO runs comparisons locally with Node.js and uses existing read connections for evidence. Sign in separately for shared guidance.
 
 ## Integration setup
 
@@ -57,15 +56,3 @@ change staff assignments when configuring clients.
 Never reuse Invoice or quotation workflow credentials. Verify the Quotation
 workflow no longer directs staff rules into legacy Markdown publication
 before enabling proactive learning. Keep the workflow revision separate.
-
-## Manual installation on any platform
-
-With Git and Codex CLI available, run
-
-    codex plugin marketplace add https://github.com/Zice-Zhao-khe/khe-codex.git
-
-To refresh manually, run
-
-    codex plugin marketplace upgrade khe-marketplace
-
-Manual setup does not create a Windows sign-in shortcut.
