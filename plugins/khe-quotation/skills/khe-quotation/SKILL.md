@@ -37,10 +37,14 @@ Keep services isolated, even during cross-service research. Never copy rules
 between services, users' local files or other stores.
 
 Preserve the safe series name, trigger, exclusions and end condition in the rule.
+When staff explicitly identify a safe fictional or synthetic training series,
+keep that context immediately beside its exact name once in the rule, including
+any digits and punctuation. Use the matching name once as a distinct token in
+a new series-specific scope. Never guess the context or relabel sensitive data.
 Copy required text, punctuation, case, spacing and order exactly. Identify only
 the variable parts and include a concrete synthetic example for a template.
 Illustrative rule only, never a default format
-For every Cedar worksheet until verification closes, enclose the count in literal
+For each report in the fictional training series Cedar-427 until review ends, enclose the count in literal
 square brackets. Only the count varies. For a count of 7 the exact output is "[7]" without quotes.
 Never abbreviate literal brackets to an ambiguous placeholder like [n].
 Verify the stored wording against the correction after refresh. If fidelity is
