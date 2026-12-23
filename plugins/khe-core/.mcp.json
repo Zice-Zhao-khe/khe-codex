@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "khe_core": {
+      "type": "http",
+      "url": "https://operations-mcp.kairharborexpress.com/mcp/core"
+    }
+  }
+}

@@ -26,6 +26,13 @@
       }
     },
     {
+      "name": "khe-core",
+      "source": {
+        "source": "local",
+        "path": "./plugins/khe-core"
+      }
+    },
+    {
       "name": "khe-portpro",
       "source": {
         "source": "local",
