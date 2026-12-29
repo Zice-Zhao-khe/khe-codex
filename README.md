@@ -1,6 +1,9 @@
 # KHE Marketplace for Codex
 
-The five KHE plugins are Quotation, Invoice, DO, PortPro and Extensiv. The catalog is public. Services require your own KHE staff login and existing permissions.
+KHE Email joins Quotation, Invoice, DO, PortPro and Extensiv. Each plugin
+uses its own sign-in. KHE Email requires EMAIL plus the matching workflow
+role. Search across company mailboxes by business reference. Document
+retrieval returns filtered operational fields only. Use Outlook to send.
 
 ## Add KHE Marketplace in Codex
 
@@ -20,6 +23,7 @@ Workers. Each requires its own app role check, separate from provider access.
 
 | Plugin | Role key | MCP connection |
 | --- | --- | --- |
+| Email | `EMAIL` plus `DO`, `INVOICE` or `QUOTATION` | `khe_email` |
 | DO | `DO` | `khe_do` |
 | Invoice | `INVOICE` | `khe_invoice` |
 | Quotation | `QUOTATION` | `khe_quotation` |
