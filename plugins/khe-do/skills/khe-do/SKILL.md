@@ -1,6 +1,6 @@
 ---
 name: khe-do
-description: Reconcile Esther’s multi-email delivery orders or review Jason’s Sheet intake, PortPro comparisons and NEW DO groups. Read-only business review and shared DO guidance.
+description: Reconcile Esther’s multi-email delivery orders or review Jason’s Sheet intake, PortPro comparisons, terminal and carrier holds, OV, ITS and NEW DO previews. Read-only business review and shared DO guidance.
 ---
 
 Require the DO role in the staff member's authorized tenant.
@@ -143,6 +143,11 @@ time and unresolved work against the one-minute goal.
 
 ## Jason’s intake and preparation (S01–S06)
 
+Read [Jason's review requirements](jason-review.md) for status checks
+and all business message previews. For new or corrected CUSTOMER names
+preview red text (#FF0000) on those cells only. Preserve background and
+other formatting. Require color verification after any authorized change.
+
 Pass {tsv:string} for lossless records or add mode "intake" and firstRow
 (the first data row number) for a header-led Sheet. Verify the source version,
 headers, first and last row, widths, order and count. Resolve flagged rows
@@ -219,7 +224,10 @@ and cc directly. Without config only single-address syntax is checked.
 Use the stop-off warehouse code and exclude direct deliveries. Inspect previews
 only for explicitly requested groups. Check To, Cc, customer, warehouse,
 container count and unique MBL count. Keep original Sheet spelling and order.
-Use an approved NEW DO format, greeting, thank-you line, table and signature.
+Count NEW DO by distinct MBL, not containers. Keep the approved greeting,
+“Please see below.”, “Thank you!” and original signature. Place the group's
+source cells directly below “Thank you!” and above the signature. Apply
+the [message checks](jason-review.md#message-checks) even for one row.
 Look up format by warehouse and NEW DO then MBL only if authorized. No drafts
 or sends result from these previews.
 
@@ -254,6 +262,16 @@ if the local comparison passes. Mark unavailable checks unverified. Do not
 edit the Sheet, book or change appointments, contact anyone, draft or send.
 
 ## Independent opt-in reviews
+
+For Jason's Hold, OV or container status requests, first read
+[three-source review](jason-review.md). Use mode `holds` for the full
+review. The older `status` mode describes PortPro alone and cannot establish
+agreement, release, a complete report or permission to update a cell.
+For Jason's Sheet previews, flag only newly entered or explicitly corrected
+CUSTOMER values for red font (#FF0000). Preserve other formatting. Do not
+recolor historical cells or touch CUSTOMER for other-column backfills.
+The helper marks new CUSTOMER plans with fontPreview. Existing nonempty
+values still require separate review. Never apply formatting or edits.
 
 Use status or billing only under separate authorization. Both require success
 and unique true and target.container for confirmed results.

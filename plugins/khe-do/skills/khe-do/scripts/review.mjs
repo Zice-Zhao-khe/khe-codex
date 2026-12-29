@@ -1,4 +1,5 @@
 import {prepare,blank,shortNumber} from './rules.mjs'
+import {holdReview} from './holds.mjs'
 
 const normalized = v => String(v ?? '').trim().toUpperCase()
 const receipt = v => typeof v === 'string' && !blank(v) && !['FALSE','UNKNOWN','NULL','N/A'].includes(normalized(v))
@@ -19,7 +20,9 @@ function cell(r,mode) {
     return {decision:'blocked'}
   if (current === next) return {decision:'unchanged'}
   if (current !== '') return {decision:'conflict'}
-  return {decision:'plan',header,before:current,value:next,valuesOnly:true}
+  const plan = {decision:'plan',header,before:current,value:next,valuesOnly:true}
+  if (normalized(header)==='CUSTOMER') plan.fontPreview='#FF0000'
+  return plan
 }
 
 function localTime(time) {
@@ -79,6 +82,7 @@ function billing(r) {
 }
 
 export function helper({mode,rows,config={},stopped=false}) {
+  if (mode === 'holds') return stopped ? {decision:'paused'} : holdReview(rows,localTime)
   if (mode === 'handoff') {
     const totals = {total:rows.length}
     const stages = ['created','skipped','compared','corrected','backfilled','drafted','sent']
