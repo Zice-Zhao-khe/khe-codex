@@ -4,6 +4,15 @@ The five KHE plugins are Quotation, Invoice, DO, PortPro and Extensiv. The catal
 
 ## Add KHE Marketplace in Codex
 
+KHE Email 1.0.0-rc.1 is staged separately and not listed until provisioning.
+After the Email-specific OAuth client is registered with the exact audience
+and loopback callback, run `node scripts/register-email.mjs CLIENT_UUID CALLBACK_URL`
+from this checkout using the registered public values. Verify the generated
+connector and listing together before publishing. Never supply the Microsoft
+enterprise application ID, secrets or an existing plugin client. Staff need
+EMAIL and a private customer, purpose and mailbox grant. Outlook handles
+all drafts and sending. The two-hour Outlook intake is independent.
+
 1. Open **Plugins** and select **Add marketplace**.
 2. Paste `https://github.com/Zice-Zhao-khe/khe-codex` and confirm.
 3. Open **KHE Marketplace** and install the plugins you need. Follow the upgrade steps below before switching versions.
