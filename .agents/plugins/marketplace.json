@@ -38,6 +38,13 @@
         "source": "local",
         "path": "./plugins/khe-extensiv"
       }
+    },
+    {
+      "name": "khe-email",
+      "source": {
+        "source": "local",
+        "path": "./plugins/khe-email"
+      }
     }
   ]
 }
