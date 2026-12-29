@@ -162,6 +162,26 @@ branches, locations, labels, customerLocations (CUSTOMER|LOCATION), commodities,
 lists live, direct, ambiguous, a pending address, routes and cc. Verify mappings
 against authorized choices. Never derive recipients from historical email.
 
+- For document preparation, supply private config.warehouseAddresses mapping
+  verified full delivery addresses (uppercase, single spaces) to string codes
+  250, 20250, 851 or 2200. Match the entire address against the approved site
+  directory. Never use a street number alone. Preserve the original address.
+  Keep handling notes in row.handling, separate from finalDelivery. For WUP
+  preview the ordinary warehouse template. For existing loads only, supply
+  row.verifiedRouting from a uniquely matched current active plan and load
+  detail (load, customer, container, mbl, warehouse, preset, isLive).
+  Standard WUP alone needs no further question when that exact saved order
+  confirms the default drop routing. Retain conflicts and additional instructions.
+  For retrospective review report saved customer, pieces, pounds, vessel ETA
+  and transport type from verified detail and plan evidence. Keep their source
+  clear. Do not ask staff for fields already established or treat saved values
+  as independent DO evidence. Skip creation for existing loads. Never extend
+  a sample allocation or WUP resolution automatically to new orders.
+  Check any other handling requirement before using the default.
+  The latest explicit ticket instruction takes priority. LIVE selects Prepull
+  + Live and DROP selects Prepull + Drop & Hook. Hold unclear combinations.
+  Apply approved live exceptions before the ordinary warehouse default of
+  Pick and Run + Drop & Hook. Do not infer an API service type from a template.
 - prepare uses comparison source rows below. Include stopOff, finalDelivery and
   any explicit instruction in override. Confirm the terminal pickup and stop-off
   delivery independently. Use pendingApproved only for an authorized existing

@@ -27,9 +27,18 @@ export function prepare(r,c={}) {
   const f = Object.fromEntries(required.map(k => [k,r.fields[k] ?? null]))
   const issues = []
   const customer = lookup(c.customers,r.customer) ?? r.customer
-  const stop = upper(r.stopOff ?? r.warehouse)
+  const site = value => {
+    const key = upper(value).replace(/\s+/g,' ')
+    if (!key || c.ambiguous?.includes(key)) return undefined
+    const code = warehouses.includes(key) ? key : lookup(c.warehouseAddresses,key)
+    return warehouses.includes(code) ? code : undefined
+  }
+  const finalSite = site(r.finalDelivery)
+  const deliverySite = site(f.deliveryAddress)
+  const stop = site(r.stopOff) ?? (upper(r.stopOff) || upper(r.warehouse) || deliverySite || finalSite || '')
   const warehouse = r.warehouse ?? (warehouses.includes(stop) ? stop : undefined)
-  if (r.stopOff != null && warehouse && stop !== warehouse) issues.push('stopOff')
+  const conflict = new Set([warehouse,stop,deliverySite,finalSite].filter(Boolean)).size > 1
+  if (conflict) issues.push('stopOff')
   const address = value => lookup(c.customerLocations,upper(r.customer)+'|'+upper(value)) ?? lookup(c.locations,value)
   for (const [field,key] of [['pickupAddress',f.terminal],['deliveryAddress',stop]]) {
     if (c.ambiguous?.includes(upper(key)) && blank(f[field])) issues.push(field)
@@ -49,13 +58,23 @@ export function prepare(r,c={}) {
       if (hits.length !== 1) issues.push(field)
     }
   }
-  const instruction = upper(r.override ?? r.finalDelivery)
+  const instruction = upper(r.override) || upper(r.finalDelivery)
   const live = /\bLIVE\b/.test(instruction), drop = /\bDROP\b/.test(instruction)
   let template
   if (live && drop) issues.push('template')
-  else if (live || (!drop && [upper(r.customer),stop].some(v => c.live?.includes(v)))) template = 'Prepull + Live'
+  else if (live) template = 'Prepull + Live'
   else if (drop) template = 'Prepull + Drop & Hook'
-  else if (warehouses.includes(warehouse) && (!instruction || instruction === warehouse)) template = 'Pick and Run + Drop & Hook'
+  else if (!conflict && [upper(r.customer),stop].some(v => c.live?.includes(v))) template = 'Prepull + Live'
+  else if (!conflict && warehouses.includes(warehouse) && (!instruction || site(instruction) === warehouse)) template = 'Pick and Run + Drop & Hook'
+  const handling = upper(r.handling)
+  const saved = r.verifiedRouting
+  const confirmedDrop = template === 'Pick and Run + Drop & Hook' &&
+    /^WUP(?:\s*-\s*WAIT FOR PACK\/UNPACK)?$/.test(handling) &&
+    !unknown(f.loadNumber) && !unknown(customer) && !unknown(r.container) && !unknown(r.mbl) &&
+    saved?.load === f.loadNumber && saved.customer === customer &&
+    saved.container === r.container && saved.mbl === r.mbl && saved.warehouse === warehouse &&
+    saved.preset === 'PULL_DELIVER_DROP_RETURN' && saved.isLive === false
+  if (/\bWUP\b|WAIT FOR PACK\/UNPACK/.test(handling) && !confirmedDrop) issues.push('handling')
   if (template) {
     if (!blank(f.template) && f.template !== template) issues.push('template')
     f.template = template
