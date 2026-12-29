@@ -1,7 +1,7 @@
 {
   "name": "khe-do",
-  "version": "1.0.0-rc.9",
-  "description": "Reconcile delivery order documents, compare saved loads and preview notification groups locally.",
+  "version": "1.0.0-rc.10",
+  "description": "Review delivery orders and execute approved PortPro load creation, Google Sheets updates and Outlook notifications through connected plugins.",
   "mcpServers": "./.mcp.json",
   "skills": "./skills/",
   "interface": { "displayName": "KHE DO" }
