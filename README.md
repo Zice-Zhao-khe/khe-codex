@@ -37,7 +37,12 @@ Clear recurring corrections are recorded automatically, even for a single
 series with an end condition. A new uncontested rule takes effect directly.
 Fresh chats apply matching active formats silently within those limits. Inferred or conflicting changes
 stay pending for staff confirmation or dismissal. Ask for the service’s rule
-history to review replacements. DO business operations remain read-only.
+history to review replacements. DO intake and monitoring remain read-only.
+For interactive approved actions update KHE DO and KHE PortPro together.
+Use KHE PortPro for new loads, Google Sheets for approved cell changes and
+the Outlook/Exchange plugin for email. Each action requires the relevant
+connection, provider permissions and explicit approval of the preview.
+Messages requiring unsupported formatting or receipt options stay on hold.
 
 ## Upgrading existing installations
 
