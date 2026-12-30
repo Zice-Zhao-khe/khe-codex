@@ -12,6 +12,15 @@ retrieval returns filtered operational fields only. Use Outlook to send.
 3. Open **KHE Marketplace** and install the plugins you need. Follow the upgrade steps below before switching versions.
 4. Sign in to connected services with your KHE account. KHE DO runs comparisons locally with Node.js and uses existing read connections for evidence. Use khe_do for DO guidance.
 
+## Sign in to KHE Email
+
+In local Codex, choose **Sign in to KHE Email** under the plugin's skills
+and select **Try now**, or enter `$khe-email:khe-email-sign-in` in chat and request
+sign-in. Approve the local helper if prompted and complete the browser
+flow with your staff account. This requires Node.js and Codex CLI on PATH.
+Reopen Codex if the email tools have not refreshed. Signing in does not
+grant mailbox roles or run a mail search.
+
 ## Integration setup
 
 Use PortPro and Extensiv independently with their own API skills, tools and

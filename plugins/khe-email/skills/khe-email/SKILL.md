@@ -12,9 +12,9 @@ approved drafts and sends. No direct Graph sends or mailbox changes.
 
 If `khe_email` asks for authentication or reports an invalid or expired
 session, pause dependent work. Show Codex's sign-in action when available.
-Tell the user immediately, “Sign in to KHE Email to continue. If no
-prompt appears, open Plugins in Codex, select KHE Email and check its
-connection. Use your KHE staff account, then return here and say ‘ready’.”
+If there is no sign-in action, offer the bundled $khe-email:khe-email-sign-in skill.
+On an explicit sign-in request follow [Sign in to KHE Email](../khe-email-sign-in/SKILL.md).
+Do not send staff looking for a Connect button in plugin settings.
 Never ask for passwords, codes or tokens in chat.
 
 If tools are missing, check whether the plugin is installed, enabled and
