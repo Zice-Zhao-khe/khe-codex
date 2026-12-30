@@ -40,8 +40,10 @@ ending at the current UTC second. Follow every page even after a match. Compare
 received timestamps across pages, deduplicate identical references at the newest
 time and retain ties. If empty, move backward through the requested period
 (default seven days). Retry busy windows in smaller intervals, newest first.
-Report the period and any gaps. This finds structured DO, D/O or Delivery Order
-subjects ending in a reference. It can miss unstructured or attachment-only orders.
+Report the period and any gaps. Discovery recognizes DO, D/O and Delivery Order
+labels in replies and revisions and checks eligible body and document evidence.
+It can miss unmarked messages and image-only attachments. Multiple references
+may describe one shipment. Never count them as separate orders without evidence.
 Verify each winning reference without mode using the evidence workflow below.
 Distinguish the latest message from a new order, revision or cancellation.
 

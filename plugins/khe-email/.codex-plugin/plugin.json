@@ -1,6 +1,6 @@
 {
   "name": "khe-email",
-  "version": "1.0.0-rc.6",
+  "version": "1.0.0-rc.7",
   "description": "Search scoped operational Exchange evidence. Draft and send through the separate Outlook plugin.",
   "mcpServers": "./.mcp.json",
   "skills": "./skills/",
