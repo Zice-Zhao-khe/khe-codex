@@ -1,0 +1,6 @@
+interface:
+  display_name: "Sign in to KHE Email"
+  short_description: "Open KHE staff sign-in or reconnect email"
+  default_prompt: "Use $khe-email:khe-email-sign-in to sign me in to KHE Email."
+policy:
+  allow_implicit_invocation: false
