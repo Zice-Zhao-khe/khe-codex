@@ -6,6 +6,12 @@ for(const app of ['do','invoice','portpro','extensiv','quotation']){
  const template=name=>read(new URL(name+'.md',import.meta.url)).trim().replaceAll('APP',app)
  const skill=new URL('SKILL.md',dir)
  const previous=read(skill)
+ const guidance=template('guidance')
+ if(!guidance.includes('mcp__khe_'+app+'__get_skill_learning')||
+    !guidance.includes('remember_'+app+'_preference')||
+    !guidance.includes('remember_operational_rule'))throw Error('Incomplete tool mapping for '+app)
+ if([...guidance.matchAll(/mcp__khe_(\w+?)__/g)].some(m=>m[1]!==app))
+  throw Error('Cross-service tool mapping in '+app)
  const start=previous.indexOf('## Guidance\n')
  const end=previous.indexOf('\n## ',start+1)
  if(start<0||end<0)throw Error('Missing guidance boundaries in '+app)

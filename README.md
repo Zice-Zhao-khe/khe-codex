@@ -29,6 +29,12 @@ validation. Each plugin ships its own generated copy. Do not load another
 app’s preferences. Open only references required by the selected task.
 Keep provider access checks, evidence, approval and reconciliation mandatory.
 
+Resolve the exact connected learning reader once. For operational work,
+select all relevant local procedures before reading them. Keep application
+and provider access checks independent. Reuse tool definitions only in the
+same connected session. Fresh business evidence and write receipts remain
+mandatory. Never reuse a previous authorization decision.
+
 ## Integration setup
 
 Use PortPro and Extensiv independently with their own API skills, tools and
