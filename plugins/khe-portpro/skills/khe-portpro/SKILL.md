@@ -3,12 +3,31 @@ name: khe-portpro
 description: Use khe_portpro for PortPro API questions, operations and evidence checks. Use the bundled portpro_docs map only. Never browse vendor documentation.
 ---
 
+## Recover a KHE sign-in
+
+If `khe_portpro` asks for authentication or reports an invalid or expired
+session, pause dependent work. Show Codex's sign-in action when available.
+Tell the user immediately, “Sign in to KHE PortPro to continue. If no
+prompt appears, open Plugins in Codex, select KHE PortPro and check its
+connection. Use your KHE staff account, then return here and say ‘ready’.”
+Never ask for passwords, codes or tokens in chat.
+
+If tools are missing, check whether the plugin is installed, enabled and
+connected before diagnosing an expired session. For a role or permission
+denial, stop and explain the access needed. For an outage, report the
+unavailable service. Neither calls for repeated sign-ins.
+
+After sign-in, keep the original request, scope and approval requirements.
+Check access with `portpro_docs` for the requested operation.
+If sign-in still fails, report the blocker. Never replay a write with an
+unknown outcome.
+
 ## Documentation boundary
 
 PortPro's API documentation requires a login. Never search the web for it,
-open or fetch it, follow documentation links, or ask staff to sign in or
-share credentials. This applies even when a tool says to confirm vendor
-requirements. Use only the connected khe_portpro tools for API access.
+open or fetch it, follow documentation links, or ask staff to sign in to the
+vendor site or share credentials. This applies even when a tool asks
+for vendor confirmation. Use only the connected khe_portpro tools for API access.
 Never substitute direct HTTP requests, browser automation or another tenant.
 
 If the bundled map is unavailable, incomplete or conflicts with the workflow,

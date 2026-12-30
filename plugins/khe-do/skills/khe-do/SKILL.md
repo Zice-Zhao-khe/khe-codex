@@ -7,6 +7,25 @@ Require the DO role in the staff member's authorized tenant.
 Rely on server authorization for each operation. Stop on denial. Never
 substitute another role or infer provider access from app access.
 
+## Recover a KHE sign-in
+
+If `khe_do` asks for authentication or reports an invalid or expired
+session, pause dependent work. Show Codex's sign-in action when available.
+Tell the user immediately, “Sign in to KHE DO to continue. If no
+prompt appears, open Plugins in Codex, select KHE DO and check its
+connection. Use your KHE staff account, then return here and say ‘ready’.”
+Never ask for passwords, codes or tokens in chat.
+
+If tools are missing, check whether the plugin is installed, enabled and
+connected before diagnosing an expired session. For a role or permission
+denial, stop and explain the access needed. For an outage, report the
+unavailable service. Neither calls for repeated sign-ins.
+
+After sign-in, keep the original request, scope and approval requirements.
+Reload required guidance with `get_skill_learning` before business work.
+If sign-in still fails, report the blocker. Never replay a write with an
+unknown outcome.
+
 ## Shared guidance via khe_do
 
 Before business work and on each meaningful staff turn, including corrections,

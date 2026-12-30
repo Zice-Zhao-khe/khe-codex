@@ -8,6 +8,27 @@ the matching DO, INVOICE or QUOTATION assignment. Never bypass access denial
 or substitute another purpose. Use Outlook for personal mail and all explicitly
 approved drafts and sends. No direct Graph sends or mailbox changes.
 
+## Recover a KHE sign-in
+
+If `khe_email` asks for authentication or reports an invalid or expired
+session, pause dependent work. Show Codex's sign-in action when available.
+Tell the user immediately, “Sign in to KHE Email to continue. If no
+prompt appears, open Plugins in Codex, select KHE Email and check its
+connection. Use your KHE staff account, then return here and say ‘ready’.”
+Never ask for passwords, codes or tokens in chat.
+
+If tools are missing, check whether the plugin is installed, enabled and
+connected before diagnosing an expired session. For a role or permission
+denial, stop and explain the access needed. For an outage, report the
+unavailable service. Neither calls for repeated sign-ins.
+
+After sign-in, keep the original request, scope and approval requirements.
+Use only the original authorized mail lookup. Never run a test search.
+If sign-in still fails, report the blocker. Never replay a write with an
+unknown outcome.
+
+## Operational mail searches
+
 Search across eligible company mailboxes including coworkers and mixed-use
 executive accounts. Never search for personnel, compensation, hiring, legal,
 private, IT/security or other unrelated correspondence. Never reveal mailbox
