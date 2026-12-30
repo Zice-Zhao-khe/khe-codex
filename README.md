@@ -25,8 +25,11 @@ grant mailbox roles or run a mail search.
 
 Use PortPro and Extensiv independently with their own API skills, tools and
 permissions. DO, Invoice and Quotation each handle their own Sheets procedures
-through the existing authorized connector. Only these three apps use learning
-Workers. Each requires its own app role check, separate from provider access.
+through the existing authorized connector. All five apps have independent learning Workers.
+For recurring personal summaries each uses its own remember_APP_preference
+tool for layout, detail, date format and ordering. Only explicit choices in
+unused scopes can activate immediately. Refresh the tool catalog after the
+server rollout. Other submissions still require preview, confirmation and review. Each requires its own app role check, separate from provider access.
 
 ### Required application roles
 
@@ -45,12 +48,12 @@ Invoice resource at `/mcp/billing`. Check each provider separately.
 
 ## Shared guidance
 
-DO, Invoice and Quotation each share their own rules among authorized staff.
-Clear recurring corrections are recorded automatically, even for a single
-series with an end condition. A new uncontested rule takes effect directly.
-Fresh chats apply matching active formats silently within those limits. Inferred or conflicting changes
-stay pending for staff confirmation or dismissal. Ask for the service’s rule
-history to review replacements. DO intake and monitoring remain read-only.
+Each service keeps personal preferences separate from shared guidance.
+Fresh chats apply active choices only for the same person and service.
+Inferred or conflicting choices await reviewer action. A one-off or
+temporary series never creates an automatic preference. Other corrections
+require an exact preview and staff confirmation before review.
+Check the service’s history to review replacements. DO intake and monitoring remain read-only.
 For interactive approved actions update KHE DO and KHE PortPro together.
 Use KHE PortPro for new loads, Google Sheets for approved cell changes and
 the Outlook/Exchange plugin for email. Each action requires the relevant
