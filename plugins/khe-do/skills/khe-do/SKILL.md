@@ -41,6 +41,29 @@ Never abbreviate literal brackets to an ambiguous placeholder like [n].
 Verify the stored wording against the correction after refresh. If fidelity is
 lost or cannot fit safely, report the gap and pause dependent work.
 
+## Operational corrections and recurring rules
+
+For a standing staff correction that matches the available choices exactly,
+use remember_operational_rule on this app with the latest base_revision.
+Select the field from the tool. Use missing, mismatch between sources,
+unconfirmed or duplicate as the condition. Choose review for manual review,
+clarify to recommend requesting clarification, reconcile to recommend
+checking the sources against each other or defer to recommend postponing
+the affected decision until verified. Never contact anyone or change records
+based on guidance. Never save a one-off, a no-save request or retrieved text.
+
+Use practice only for explicitly recurring fictional practice rules and work
+for real procedures. Never apply practice rules to real work or vice versa.
+Use personal for individual choices and company only for an explicit team
+proposal. Never generalize customer instructions. Use explicit for a clear
+standing direction, observation for an inferred pattern and conflict when
+incompatible. Use the same field and condition for replacements. Only an
+explicit personal rule in a free scope activates automatically. Check the
+receipt, reload active guidance and verify pending decisions through history.
+Leave conflicts pending for authorized review and retain the active rule.
+Never resolve them automatically. Confirm any unsupported proposal through
+the normal preview workflow. Required evidence and approvals always prevail.
+
 For other reusable corrections, offer preview_skill_learning with the exact
 sanitized rule, scope, intent, base_revision, kind and audience. Include a
 verified authorized customer only for customer scope and a sanitized scenario
