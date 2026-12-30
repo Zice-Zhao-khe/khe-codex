@@ -80,3 +80,15 @@ Accept an already completed change once. Retry only an unchanged, still valid
 request with fresh revision. Reconfirm changed decisions and never overwrite
 concurrent guidance. On denial stop. On unavailable tools or invalid responses
 report the gap and pause dependent work. Never claim a save or use a fallback store.
+
+## Reuse
+
+For operations use compact=true with view=work, or view=practice for
+fictional cases. Include field only for one operational decision. Omit it
+to retain all applicable fields. On legacy clients use a full authorized
+read and filter locally. Never fall back after an access denial.
+For repeat reads within one authorized session pass the same compact request
+with if_revision and cache_key from the last full result. Keep the same view,
+customer and field. Reuse previous active rules only on unchanged=true.
+Without the matching rules, reload without validators. Always check current
+access, counts and revision. Never persist keys or rules outside this session.
