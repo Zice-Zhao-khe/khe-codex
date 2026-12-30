@@ -21,6 +21,14 @@ flow with your staff account. This requires Node.js and Codex CLI on PATH.
 Reopen Codex if the email tools have not refreshed. Signing in does not
 grant mailbox roles or run a mail search.
 
+## Maintaining the five application skills
+
+Edit scripts/guidance.md and scripts/learning.md for shared learning policy.
+Run node scripts/sync-learning.mjs before packaging and add --check for
+validation. Each plugin ships its own generated copy. Do not load another
+app’s preferences. Open only references required by the selected task.
+Keep provider access checks, evidence, approval and reconciliation mandatory.
+
 ## Integration setup
 
 Use PortPro and Extensiv independently with their own API skills, tools and
