@@ -25,8 +25,11 @@ grant mailbox roles or run a mail search.
 
 Use PortPro and Extensiv independently with their own API skills, tools and
 permissions. DO, Invoice and Quotation each handle their own Sheets procedures
-through the existing authorized connector. Only these three apps use learning
-Workers. Each requires its own app role check, separate from provider access.
+through the existing authorized connector. All five apps have independent learning Workers.
+For recurring personal summaries each uses its own remember_APP_preference
+tool for layout, detail, date format and ordering. Only explicit choices in
+unused scopes can activate immediately. Refresh the tool catalog after the
+server rollout. Other submissions still require preview, confirmation and review. Each requires its own app role check, separate from provider access.
 
 ### Required application roles
 
