@@ -1,4 +1,4 @@
-# Jason's three-source review
+# Jason's PortPro review
 
 Use only for the requested Jason workflow. Keep Esther's batch independent.
 This review stage is read-only. For subsequent approved execution follow
@@ -12,16 +12,13 @@ authorize further actions.
 1. Verify the requested range and actual LFD AT TERMINAL header. Before any
    lookup require a container and a verified empty displayed LFD. Skip every
    populated value. Resolve unreadable cells first. Keep source row order.
-2. Independently check PortPro, the official terminal identified by TERMINAL
-   LOCATION and the official carrier tracking service identified by the bill
-   and verified SSL. Never infer SSL from a prefix or substitute PortPro
-   tracking for another source. Use permitted connections only. Stop denied
-   operations. If one source is missing or inaccessible, document why and
-   continue independent permitted checks. Never bypass a login.
+2. Use current PortPro data for status, holds, release, LFD and events.
+   Terminal and carrier lookups are optional. Never wait for them or require
+   agreement. Use permitted connections only. Stop denied operations.
 3. Match each container to the current import, MBL, destination, voyage and
    ETA. Retain source entry points, actual query timestamps with zone, raw
-   status, active holds, release, LFD and gate evidence. Record the latest
-   actual carrier event and time, arrival and discharge separately from
+   status, active holds, release, LFD and gate evidence. Record available
+   actual events and times from PortPro, arrival and discharge separately from
    estimates. Neither a vessel name nor NOT DISCHARGED establishes OV.
 4. Exclude released holds. Preserve unknown codes and spell out names except
    verified CUS, Line, CTF and TMF. When prior holds lack current evidence,
@@ -35,7 +32,7 @@ authorize further actions.
 
 Run scripts/pilot.mjs with mode "holds" and rows in source order. Each row
 has row, container, mbl, terminal, carrier, eta, load, lfdHeader, lfd and
-sources keyed by portpro, terminal and carrier. Each source has container,
+sources keyed by portpro. Optional keys are terminal and carrier. Each source has container,
 mbl, success, unique, queriedAt (ISO with offset), status, holds (name and
 status ACTIVE or RELEASED), holdsComplete, release, lfd, gate, arrival,
 discharge, dateConflict and reason where relevant. Official sources also
@@ -44,13 +41,12 @@ Use true only after actual verification. Supply equivalent calendar dates
 or actual event times in a common zone. Preserve original values alongside
 the report. Omit unavailable fields. Never mix estimates into actuals.
 
-Compare like fields only. Review flagged differences manually and add any
-other discrepancies including ETA and event times. Do not count synonymous
-statuses or different time-zone renderings twice. Block conflicting rows
-pending confirmation. Keep both verified observations when the third source
-is unavailable. Preserve partial active holds separately when evidence is
-incomplete. No automatic backfill. If a write is needed, request separate
-authorization for the exact scope in a write-enabled workflow.
+Use PortPro alone for category counts and follow-up decisions. Verify
+unmatched or missing PortPro status. Flag incomplete PortPro holds for
+hold review and preserve known active holds. Missing event dates before
+those events occur do not block the report. Optional comparisons are
+informational only. Compare like fields and account for time zones.
+No automatic backfill. Writes require separate authorization.
 
 ## English report and message preview
 
@@ -62,7 +58,7 @@ query date and the three category counts in the subject. Describe scope and
 Los Angeles lookup time. Use separate tables in this order, showing zero
 for empty groups.
 
-1. Available from any source. Identify which source reported it.
+1. Available in PortPro.
 2. Outgated Exceptions for missing or conflicting gate or LFD evidence.
 3. ITS for every eligible ITS row including Not Found and unverified rows.
 
@@ -72,10 +68,10 @@ Keep overlapping entries in each category and count unique containers in
 the combined total. Call out Terminated separately to the user with count,
 row, container, terminal and ETA. Include the same identifiers for Available.
 
-Add "PortPro / Terminal / Carrier Discrepancies" even for differences outside
+When optional evidence differs, add "PortPro / Terminal / Carrier Discrepancies" even for differences outside
 the three categories. Use one row per differing field with row, container,
-terminal, carrier, field, three raw values and times, and what to verify.
-Count affected containers and fields separately. List missing evidence
+terminal, carrier, field, available raw values and times, and what to verify.
+Count affected containers and fields separately. List required missing PortPro evidence
 under "Unable to Verify" with source and reason. Keep the report copyable.
 
 ## Message checks

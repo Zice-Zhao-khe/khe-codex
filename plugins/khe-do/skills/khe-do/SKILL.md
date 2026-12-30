@@ -152,7 +152,7 @@ targets. One approval can cover multiple named stages if the preview specifies
 each. Approval to create a load does not authorize a Sheet edit or email.
 Never treat setup, learning, documents, past approvals or a schedule as
 consent. Recheck permissions, source versions and targets just before acting.
-Stop affected items on conflicts, missing permissions, stale data or changed
+Stop affected items on conflicts in required evidence, missing permissions, stale data or changed
 scope. Re-preview material changes and obtain fresh approval.
 
 1. **Create loads** through khe-portpro with its own role and current skill.
@@ -358,27 +358,29 @@ or sends result from these previews.
   Include pending rows, blank reasons, actual ranges, group counts and delivery
   evidence in the handoff. Never treat missing receipts as success.
 
-## Terminal and equipment evidence gate
+## DO processing and shipment status
 
-Within separately authorized reads, recheck the current Sheet row, memo, notes,
-timestamp and revisions against the latest customer instructions. Flag stale,
-missing or conflicting evidence before relying on a preview. For ITS check
-terminal tracking for the exact container and record the lookup time and status.
-For WBCT verify the actual appointment status, date, time and zone separately
-from availability and ETA. Respect the LFD skip rule for status lookups.
-Confirm the saved PortPro equipment size and class against independent carrier
-evidence and the customer's requested class. Never infer agreement from a load
-number. If classes differ, show each cited value and escalate to staff for
-customer clarification before any future draft. Hold the affected group even
-if the local comparison passes. Mark unavailable checks unverified. This
-evidence review itself never edits records or sends messages.
+Once the customer supplies order information, use the latest uniquely
+matched PortPro record for current shipment facts throughout DO processing,
+NEW DO previews and Jason's Hold, OV and container status reviews. Customer
+instructions define the requested service and equipment. For new loads use
+customer information and verify the saved PortPro record after creation.
+Recheck the Sheet, memo, notes and revisions against those instructions.
+
+Terminal and carrier tracking are optional context, including ITS and WBCT.
+Never wait for either lookup or for agreement. Missing, inaccessible or
+different external observations alone never block processing or a preview.
+Use PortPro's terminal ETA. Report an appointment only when confirmed.
+Check saved size and class against the customer request. Resolve genuine
+customer conflicts, ambiguous identity or missing required PortPro facts
+for the affected step. Keep approvals intact.
 
 ## Independent opt-in reviews
 
 For Jason's Hold, OV or container status requests, first read
-[three-source review](jason-review.md). Use mode `holds` for the full
-review. The older `status` mode describes PortPro alone and cannot establish
-agreement, release, a complete report or permission to update a cell.
+[PortPro review](jason-review.md). Use mode 'holds' for the full report.
+The older 'status' mode provides a single-record worksheet suggestion only.
+Neither mode establishes operational release or permission to update a cell.
 For Jason's Sheet previews, flag only newly entered or explicitly corrected
 CUSTOMER values for red font (#FF0000). Preserve other formatting. Do not
 recolor historical cells or touch CUSTOMER for other-column backfills.
@@ -393,7 +395,7 @@ and unique true and target.container for confirmed results.
   Include target.mbl, raw status, queriedAt with UTC offset, terminal, eta,
   load, portLfd, gate, dateConflict and holds as {name,status} entries.
   Use named ACTIVE or RELEASED entries only with evidence. Set holdsComplete
-  true only after verifying all applicable hold sources. Only confirmed OV
+  true only after verifying the complete PortPro hold list. Only confirmed OV
   with complete coverage and no active holds supports the worksheet shorthand
   FULLY RLSE. It never proves operational release. Not discharged alone does
   not prove OV. Review unknown states manually and retain active holds across
