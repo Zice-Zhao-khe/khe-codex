@@ -1,6 +1,6 @@
 ---
 name: khe-email
-description: Find the latest delivery order or DO PDF across customers, or look up delivery orders, invoice evidence and quotations by reference. Verify extracted document facts using read-only KHE Email.
+description: Check KHE Email access, permissions, connection status and mailbox coverage. Find the latest delivery order or DO PDF across customers, or look up delivery orders, invoice evidence and quotations by reference. Verify extracted document facts using read-only KHE Email.
 ---
 
 ## User Request Priority and Adaptive Execution
@@ -27,6 +27,29 @@ section after the result. Give each sanitized change, scope and verified
 status once. Preserve required exact previews and confirmations. If no
 review channel is available, flag manual review without claiming submission.
 Omit the section when empty. Continue independent work.
+
+## Access and coverage
+
+For access, permissions, supported operations or connection questions, call
+getEmailCapabilities first with no arguments. Report assigned purposes and
+whether search is enabled separately. Authentication confirms this MCP session
+only. Exchange availability remains unknown. For mailbox scope, when enabled,
+call getMailboxCoverage with no arguments. Report the eligible directory count
+only. Null availability is unknown, never zero. Never probe messages, list
+owners or infer permissions from matches. If discovery is missing or fails,
+label documented policy separately and say what could not be verified.
+
+## Search completeness
+
+For each unchanged query and UTC window follow nextCursor through null.
+Count coverage.attempted, searched, unavailable and unverifiedFiles once per
+successful page, excluding retries. Compare total attempted with eligible.
+Report the period, totals and gaps. Never add mailbox totals across windows.
+Only report complete coverage for the requested mode after all pages and
+windows succeed with pageComplete true and the totals reconcile. A final
+page with complete null requires prior page evidence. Latest modes check
+newest candidates only. Errors, missing pages or absent coverage leave
+coverage unconfirmed. Preserve earlier gaps even when the last page succeeds.
 
 ## Requested scope
 
