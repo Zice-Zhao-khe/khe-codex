@@ -116,8 +116,8 @@ review. Respect rate limits. Do not advance a monitoring checkpoint on errors.
 Use verifyOperationalEvidence for a reference-specific search. Compare all
 matches, revisions and cancellations. Never infer authority or release from a
 match. For each relevant file call getOperationalAttachment with its attachment
-handle and identical search inputs including the original page cursor. Only
-filtered JSON facts and eligible staff download links reach chat. Raw bodies,
+handle and identical search inputs including the original page cursor. The evidence response
+provides filtered facts and eligible staff download links. Raw bodies,
 addresses and unrelated attachments are unavailable. Report missing details and ambiguity
 for review. Never use the result alone to approve an order or business write.
 Do not put private evidence in shared guidance.
@@ -168,10 +168,19 @@ latestDO as a fallback only on servers without the PDF mode.
 
 Lead with the shipment reference and received time including timezone. Include
 only verified equipment, dates and document status when available. Do not
-identify a customer from a carrier prefix. For a requested original, include
-the matching originalPdf.url as a Markdown download link with its expiresAt
-in UTC. Only use the exact returned https://login.kairharborexpress.com/email/pdf#
-link, including its fragment. It requires the requesting employee's active
-staff session and roles. Never forward it or present a handle, internal URI
-or summary as the PDF. Renew expired links by rechecking the same attachment.
-If no link is returned, explain that the original is unavailable for that file.
+identify a customer from a carrier prefix. For an explicitly requested original or sample DO PDF,
+select the verified file after comparing the evidence above. When available,
+call downloadDeliveryOrder once for that file with exactly the same arguments
+as getOperationalAttachment (including attachment, reference, customer, scan,
+UTC bounds and input cursor when present). Do not fetch other PDFs for display.
+The result renders a Download PDF button in ChatGPT. Refer to the button and
+omit the staff link on success. Never print file bytes, handles or metadata.
+Do not claim that the user downloaded the file. On changed evidence, verify
+again before retrying. Stop on access denial. Report other failures accurately.
+
+For older clients without the tool or if the button is unavailable, explain
+the limitation. Only offer the verified originalPdf.url as a fallback if
+the user accepts a browser link. Include expiresAt in UTC. Preserve the exact
+https://login.kairharborexpress.com/email/pdf# URL including its fragment.
+It requires the requesting employee's active staff session and roles.
+Never forward it. Recheck the same attachment to renew an expired link.

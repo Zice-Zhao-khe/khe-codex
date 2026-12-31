@@ -12,6 +12,15 @@ retrieval returns filtered operational fields only. Use Outlook to send.
 3. Open **KHE Marketplace** and install the plugins you need. Follow the upgrade steps below before switching versions.
 4. Sign in to connected services with your KHE account. KHE DO runs comparisons locally with Node.js and uses existing read connections for evidence. Use khe_do for DO guidance.
 
+## Delivery order PDFs
+
+In ChatGPT, request the original DO PDF to get a download button for the
+selected file. This requires KHE Email with EMAIL and DO assignments,
+a widget-capable client and the downloadDeliveryOrder tool (Email RC19
+or later). Refresh the connection's tools after an upgrade. Evidence-only
+lookups still return filtered facts. Downloaded copies may contain private
+shipment details and remain on the device after access changes.
+
 ## Sign in to KHE Email
 
 In local Codex, choose **Sign in to KHE Email** under the plugin's skills

@@ -1,7 +1,7 @@
 {
   "name": "khe-email",
-  "version": "1.0.0-rc.13",
-  "description": "Check email permissions and mailbox coverage. Search scoped operational Exchange evidence. Draft and send through the separate Outlook plugin.",
+  "version": "1.0.0-rc.14",
+  "description": "Check email permissions and mailbox coverage. Search scoped Exchange evidence and download verified delivery order PDFs in ChatGPT. Draft and send through the separate Outlook plugin.",
   "mcpServers": "./.mcp.json",
   "skills": "./skills/",
   "interface": {"displayName":"KHE Email"}
