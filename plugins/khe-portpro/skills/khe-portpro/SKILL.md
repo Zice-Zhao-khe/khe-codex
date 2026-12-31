@@ -43,7 +43,9 @@ fiction, work otherwise. Pass 1-20 rows with distinct reference strings.
 Use load_reference, appointment (confirmed/unconfirmed/unknown), hold_status (active/released/unknown). Never infer release. Use plain decimal strings and omit missing values. Request
 include_evidence only for source detail. Check duplicates across batches.
 No provider lookup or action in practice. For work still verify complete
-sources, pages, duplicates and required approvals. If this tool is absent,
+sources, pages, duplicates and required approvals. If absent, the chat may have a stale catalog.
+Continue the current review without requiring a restart. Mention once that a
+fresh chat can rediscover the tool. Do not infer a server outage. For fallback,
 use get_skill_learning once for the relevant view and check the supplied
 rows manually. Identify manual results and missing evidence. Never simulate
 a tool receipt or use this fallback after denial.

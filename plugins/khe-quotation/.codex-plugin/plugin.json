@@ -1,6 +1,6 @@
 {
   "name": "khe-quotation",
-  "version": "0.3.0-rc.13",
+  "version": "0.3.0-rc.14",
   "description": "Connect to the KHE Quotation MCP with your KHE staff account.",
   "mcpServers": "./.mcp.json",
   "skills": "./skills/",

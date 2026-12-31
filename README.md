@@ -60,14 +60,18 @@ Before rollout, verify these role keys on the servers. Installation grants no
 access. Keep existing OAuth audiences and client bindings, including the
 Invoice resource at `/mcp/billing`. Check each provider separately.
 
-## Open integration gap for supplied-row reviews
+## Refresh workflow discovery
 
-The connected DO, Invoice, Quotation, PortPro and Extensiv catalogs lacked
-review_workflow at candidate review. Track restoration separately with
-the five service owners. Until available, read scoped learning and check
-rows manually. Never fall back after denial. Close this gap per service
-after verifying tool discovery, scoped guidance and exception results on
-fictional practice rows without provider access or writes.
+A long-running chat can retain an older MCP tool list after a plugin update.
+From this checkout run `node scripts/check-workflow.mjs` with the same Codex
+profile to compare fresh discovery for all five services. Add `--practice`
+to test each advertised tool with one fixed fictional row in an ephemeral
+session. This requires the Codex CLI app-server protocol and existing access.
+The check prints status only and cannot refresh another chat.
+
+If fresh discovery succeeds, start a new chat for native tool access.
+If it also fails, check the affected plugin and connection before reporting
+a service issue. Respect denials. Do not change roles or retry a denied call.
 
 ## Operational corrections and recurring rules
 
