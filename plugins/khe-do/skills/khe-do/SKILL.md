@@ -3,6 +3,23 @@ name: khe-do
 description: Review delivery orders, Jason’s Sheet intake, Esther’s document batches, terminal and carrier holds, and NEW DO previews. Execute approved load creation, Google Sheets updates and Outlook email through connected plugins.
 ---
 
+## User Request Priority
+
+Follow the user's current explicit request over default workflows, formatting
+preferences, examples and previously learned preferences. Adapt the workflow
+to the requested outcome. Skip unnecessary steps and repeated confirmations.
+Use judgment when details are missing. Ask only when uncertainty materially
+affects the outcome. Continue independent work if one item is blocked.
+Preserve authorization, data integrity, required evidence and execution approvals.
+
+Raise each adaptation for permanent approval without delaying the current task.
+Briefly describe the change and its proposed scope in the reply. Keep it local
+to this request until an authorized decision approves ongoing use. Follow the
+skill's review process where available, including required confirmation before
+submission. If no review channel exists, flag it for manual review. Distinguish
+proposed, submitted and approved changes. Never save one-offs, private details
+or no-save requests, or treat task approval as permanent approval.
+
 Require the DO role in the staff member's authorized tenant.
 Rely on server authorization for each operation. Stop on denial. Never
 substitute another role or infer provider access from app access.
