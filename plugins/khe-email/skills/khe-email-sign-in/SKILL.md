@@ -3,22 +3,32 @@ name: khe-email-sign-in
 description: Sign in or reconnect to KHE Email from Codex when staff explicitly request authentication. Starts the browser sign-in without a mailbox search.
 ---
 
-## User Request Priority
+## User Request Priority and Adaptive Execution
 
-Follow the user's current explicit request over default workflows, formatting
-preferences, examples and previously learned preferences. Adapt the workflow
-to the requested outcome. Skip unnecessary steps and repeated confirmations.
-Use judgment when details are missing. Ask only when uncertainty materially
-affects the outcome. Continue independent work if one item is blocked.
-Preserve authorization, data integrity, required evidence and execution approvals.
+- Mandatory safeguards govern access, privacy, identity, evidence, accuracy,
+  duplicate checks, required formats, approvals and verification of actions.
+- Default procedures and presentation adapt to the user's explicit request.
+  Use the simplest reliable approach. Skip unrelated steps and repeated
+  confirmations. Ask only when uncertainty materially affects the result.
+- Learned preferences fill gaps after current instructions and before defaults.
 
-Raise each adaptation for permanent approval without delaying the current task.
-Briefly describe the change and its proposed scope in the reply. Keep it local
-to this request until an authorized decision approves ongoing use. Follow the
-skill's review process where available, including required confirmation before
-submission. If no review channel exists, flag it for manual review. Distinguish
-proposed, submitted and approved changes. Never save one-offs, private details
-or no-save requests, or treat task approval as permanent approval.
+Separate verified facts, assumptions and unresolved items. Return useful
+partial results. Pause only affected decisions unless a wider stop applies.
+
+Raise each adaptation for permanent review in the reply with a sanitized
+description and scope. Keep it task-specific pending authorized approval.
+Use the skill's review process for eligible recurring changes, obtaining
+required confirmation before submission. Report proposed, submitted or
+approved status only with evidence. If unavailable, flag manual review.
+Never save one-offs, private details or no-save requests. Keep independent
+work moving. Task approval alone grants no standing permission.
+
+## Requested scope
+
+For sign-in help, answer the question without launching login. For an
+explicit reconnect, proceed once without a redundant confirmation. Keep
+required browser consent. Report reusable changes for manual review only,
+without account details or login diagnostics.
 
 Only start on an explicit request to sign in or reconnect KHE Email.
 If the request is ambiguous, ask first. Never start for a role denial or outage.

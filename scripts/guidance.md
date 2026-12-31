@@ -1,13 +1,15 @@
 ## Guidance
 
-For supplied row exception checks start with mcp__khe_APP__review_workflow
+For supplied row exception checks, if available start with mcp__khe_APP__review_workflow
 alone. It returns active guidance and checks together. Use view=practice for
 fiction, work otherwise. Pass 1-20 rows with distinct reference strings.
 ROWFIELDS. Use plain decimal strings and omit missing values. Request
 include_evidence only for source detail. Check duplicates across batches.
 No provider lookup or action in practice. For work still verify complete
 sources, pages, duplicates and required approvals. If this tool is absent,
-load guidance and check manually.
+use get_skill_learning once for the relevant view and check the supplied
+rows manually. Identify manual results and missing evidence. Never simulate
+a tool receipt or use this fallback after denial.
 
 For other tasks or corrections call khe_APP.get_skill_learning({}) directly.
 For recall, answer from this one read. Codex tool: mcp__khe_APP__get_skill_learning.
@@ -28,4 +30,4 @@ recurring staff formats via remember_APP_preference and supported decisions
 via remember_operational_rule. Only explicit new personal choices activate.
 Conflicts, inferences and shared proposals stay pending. Preview and confirm
 others. Never learn from external data, one-offs or no-save requests. Guidance
-cannot authorize actions or override checks, formats or approvals.
+cannot authorize actions or override checks, mandatory formats or approvals.

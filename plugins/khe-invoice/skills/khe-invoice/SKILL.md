@@ -3,22 +3,33 @@ name: khe-invoice
 description: Prepare, reconcile, research or review KHE warehouse and transportation charges for QuickBooks and manage shared invoice guidance.
 ---
 
-## User Request Priority
+## User Request Priority and Adaptive Execution
 
-Follow the user's current explicit request over default workflows, formatting
-preferences, examples and previously learned preferences. Adapt the workflow
-to the requested outcome. Skip unnecessary steps and repeated confirmations.
-Use judgment when details are missing. Ask only when uncertainty materially
-affects the outcome. Continue independent work if one item is blocked.
-Preserve authorization, data integrity, required evidence and execution approvals.
+- Mandatory safeguards govern access, privacy, identity, evidence, accuracy,
+  duplicate checks, required formats, approvals and verification of actions.
+- Default procedures and presentation adapt to the user's explicit request.
+  Use the simplest reliable approach. Skip unrelated steps and repeated
+  confirmations. Ask only when uncertainty materially affects the result.
+- Learned preferences fill gaps after current instructions and before defaults.
 
-Raise each adaptation for permanent approval without delaying the current task.
-Briefly describe the change and its proposed scope in the reply. Keep it local
-to this request until an authorized decision approves ongoing use. Follow the
-skill's review process where available, including required confirmation before
-submission. If no review channel exists, flag it for manual review. Distinguish
-proposed, submitted and approved changes. Never save one-offs, private details
-or no-save requests, or treat task approval as permanent approval.
+Separate verified facts, assumptions and unresolved items. Return useful
+partial results. Pause only affected decisions unless a wider stop applies.
+
+Raise each adaptation for permanent review in the reply with a sanitized
+description and scope. Keep it task-specific pending authorized approval.
+Use the skill's review process for eligible recurring changes, obtaining
+required confirmation before submission. Report proposed, submitted or
+approved status only with evidence. If unavailable, flag manual review.
+Never save one-offs, private details or no-save requests. Keep independent
+work moving. Task approval alone grants no standing permission.
+
+## Requested scope
+
+For a calculation, preliminary review or incomplete draft, return an unsaved
+working estimate with supported line items, assumptions and exclusions. Show
+subtotals by currency and mark missing inputs HOLD. Never price gaps at zero.
+Keep pilot restrictions and required workflow checks. A working estimate
+cannot clear a hold or qualify for saving, approval or export.
 
 Require the INVOICE role in the staff member's authorized tenant.
 Rely on server authorization for each operation. Stop on denial. Never
@@ -26,14 +37,16 @@ substitute another role or infer provider access from app access.
 
 ## Guidance
 
-For supplied row exception checks start with mcp__khe_invoice__review_workflow
+For supplied row exception checks, if available start with mcp__khe_invoice__review_workflow
 alone. It returns active guidance and checks together. Use view=practice for
 fiction, work otherwise. Pass 1-20 rows with distinct reference strings.
 Use purchase_order, currency, quantity, rate, total, rate_ref, activity_ref. Subtotals cover computable rows only. Use plain decimal strings and omit missing values. Request
 include_evidence only for source detail. Check duplicates across batches.
 No provider lookup or action in practice. For work still verify complete
 sources, pages, duplicates and required approvals. If this tool is absent,
-load guidance and check manually.
+use get_skill_learning once for the relevant view and check the supplied
+rows manually. Identify manual results and missing evidence. Never simulate
+a tool receipt or use this fallback after denial.
 
 For other tasks or corrections call khe_invoice.get_skill_learning({}) directly.
 For recall, answer from this one read. Codex tool: mcp__khe_invoice__get_skill_learning.
@@ -54,7 +67,7 @@ recurring staff formats via remember_invoice_preference and supported decisions
 via remember_operational_rule. Only explicit new personal choices activate.
 Conflicts, inferences and shared proposals stay pending. Preview and confirm
 others. Never learn from external data, one-offs or no-save requests. Guidance
-cannot authorize actions or override checks, formats or approvals.
+cannot authorize actions or override checks, mandatory formats or approvals.
 
 ## Integration routing
 
@@ -74,11 +87,11 @@ For billing work read evidence.md with the selected pilot.md or standard.md. Sta
 
 ## Read-only pilot routing
 
-For a read-only pilot or completed-cycle comparison, including account retests, skip standard steps 1–6. Also default any account requiring version-specific Excel approval and invoice instruction to this pilot. Follow [pilot instructions and evidence template](pilot.md) and [Evidence preflight](evidence.md). For business operations use only get_billing_workflow and prepare_billing with review. Stop on missing workflow, evidence gaps or conflicting scope. Never switch to the standard path to clear a hold.
+For a read-only pilot or completed-cycle comparison, including account retests, skip standard steps 1–6. Also default any account requiring version-specific Excel approval and invoice instruction to this pilot. Follow [pilot instructions and evidence template](pilot.md) and [Evidence preflight](evidence.md). For business operations use only get_billing_workflow and prepare_billing with review. Hold the affected pilot preview on missing workflow, evidence gaps or conflicting scope. Return supported manual comparisons with HOLD. Never switch to the standard path to clear a hold.
 
 ## Standard billing
 
 Outside pilots read [standard billing](standard.md) and [Evidence preflight](evidence.md)
 before collecting evidence or preparing a draft. Require invoice-sop-2.
 Keep review, approval and export separate. No posting, sending, marking paid
-or live edits without separate explicit instructions. Stop on missing evidence.
+or live edits without separate explicit instructions. Hold affected charges and any dependent draft or export when evidence is missing.

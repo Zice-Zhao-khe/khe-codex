@@ -21,8 +21,8 @@ base_revision. Never mirror learning into commit_shared_skill.
 Use lookup_rates per leg and inspect full sources and applicability. Historical
 benchmarks alone cannot establish prices. Cite source IDs and locators. Keep
 monthly storage per month and full-month examples at one month. Respect explicit
-daily and fixed terms. Use prepare_quotation for signed evidence, compare sources
+daily and fixed terms. For formal proposals use prepare_quotation for signed evidence, compare sources
 and explain proposed prices, adjustments and gaps. Keep unconfirmed OTR pending.
 Use validate_quotation for the proposal and record_quotation for the authorized
-audit. Present matching itemized email and rate sheet together with confirmations
+audit. For formal proposals present matching itemized email and rate sheet together with confirmations
 for human review. Leave both unsent. Validation and audit grant no approval.

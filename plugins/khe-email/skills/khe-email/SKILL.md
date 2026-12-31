@@ -3,22 +3,33 @@ name: khe-email
 description: Find the latest delivery order or DO PDF across customers, or look up delivery orders, invoice evidence and quotations by reference. Verify extracted document facts using read-only KHE Email.
 ---
 
-## User Request Priority
+## User Request Priority and Adaptive Execution
 
-Follow the user's current explicit request over default workflows, formatting
-preferences, examples and previously learned preferences. Adapt the workflow
-to the requested outcome. Skip unnecessary steps and repeated confirmations.
-Use judgment when details are missing. Ask only when uncertainty materially
-affects the outcome. Continue independent work if one item is blocked.
-Preserve authorization, data integrity, required evidence and execution approvals.
+- Mandatory safeguards govern access, privacy, identity, evidence, accuracy,
+  duplicate checks, required formats, approvals and verification of actions.
+- Default procedures and presentation adapt to the user's explicit request.
+  Use the simplest reliable approach. Skip unrelated steps and repeated
+  confirmations. Ask only when uncertainty materially affects the result.
+- Learned preferences fill gaps after current instructions and before defaults.
 
-Raise each adaptation for permanent approval without delaying the current task.
-Briefly describe the change and its proposed scope in the reply. Keep it local
-to this request until an authorized decision approves ongoing use. Follow the
-skill's review process where available, including required confirmation before
-submission. If no review channel exists, flag it for manual review. Distinguish
-proposed, submitted and approved changes. Never save one-offs, private details
-or no-save requests, or treat task approval as permanent approval.
+Separate verified facts, assumptions and unresolved items. Return useful
+partial results. Pause only affected decisions unless a wider stop applies.
+
+Raise each adaptation for permanent review in the reply with a sanitized
+description and scope. Keep it task-specific pending authorized approval.
+Use the skill's review process for eligible recurring changes, obtaining
+required confirmation before submission. Report proposed, submitted or
+approved status only with evidence. If unavailable, flag manual review.
+Never save one-offs, private details or no-save requests. Keep independent
+work moving. Task approval alone grants no standing permission.
+
+## Requested scope
+
+For a quick lookup, narrow the search to the requested reference and period.
+Check every page within scope and summarize only the requested facts and gaps.
+Skip unrelated searches. For evidence, latest-order or PDF requests complete
+the relevant verification below. Flag reusable changes for manual approval
+in the reply only. Never forward mail or use another service's learning tools.
 
 Use khe_email only for an authorized work task. The employee needs EMAIL plus
 the matching DO, INVOICE or QUOTATION assignment. Never bypass access denial
@@ -89,7 +100,7 @@ For an actual DO, original order or PDF, look for document evidence by default.
 For the latest correspondence, report the message separately. Keep a fixed UTC
 cutoff and preserve the user's scope across retries.
 
-Prefer searchOperationalMail with purpose do and mode latestDOPdf, omitting
+When the connected tool advertises it, prefer searchOperationalMail with purpose do and mode latestDOPdf, omitting
 customer and reference. Use the same windows and pagination as latestDO.
 This ranks qualifying PDF content, skipping attachment-free replies. Use
 latestDO as a fallback only on servers without the PDF mode.

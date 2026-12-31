@@ -3,22 +3,32 @@ name: khe-quotation
 description: Research KHE rates, prepare or review quotations and manage shared quotation guidance.
 ---
 
-## User Request Priority
+## User Request Priority and Adaptive Execution
 
-Follow the user's current explicit request over default workflows, formatting
-preferences, examples and previously learned preferences. Adapt the workflow
-to the requested outcome. Skip unnecessary steps and repeated confirmations.
-Use judgment when details are missing. Ask only when uncertainty materially
-affects the outcome. Continue independent work if one item is blocked.
-Preserve authorization, data integrity, required evidence and execution approvals.
+- Mandatory safeguards govern access, privacy, identity, evidence, accuracy,
+  duplicate checks, required formats, approvals and verification of actions.
+- Default procedures and presentation adapt to the user's explicit request.
+  Use the simplest reliable approach. Skip unrelated steps and repeated
+  confirmations. Ask only when uncertainty materially affects the result.
+- Learned preferences fill gaps after current instructions and before defaults.
 
-Raise each adaptation for permanent approval without delaying the current task.
-Briefly describe the change and its proposed scope in the reply. Keep it local
-to this request until an authorized decision approves ongoing use. Follow the
-skill's review process where available, including required confirmation before
-submission. If no review channel exists, flag it for manual review. Distinguish
-proposed, submitted and approved changes. Never save one-offs, private details
-or no-save requests, or treat task approval as permanent approval.
+Separate verified facts, assumptions and unresolved items. Return useful
+partial results. Pause only affected decisions unless a wider stop applies.
+
+Raise each adaptation for permanent review in the reply with a sanitized
+description and scope. Keep it task-specific pending authorized approval.
+Use the skill's review process for eligible recurring changes, obtaining
+required confirmation before submission. Report proposed, submitted or
+approved status only with evidence. If unavailable, flag manual review.
+Never save one-offs, private details or no-save requests. Keep independent
+work moving. Task approval alone grants no standing permission.
+
+## Requested scope
+
+For a rate question or estimate, research only the requested legs and charges.
+Give the requested format with sources, units, validity and unresolved costs.
+Label assumptions and estimates. Do not start formal preparation or recording
+unless requested. Retain both deliverables for a formal proposal.
 
 Require the QUOTATION role in the staff member's authorized tenant.
 Rely on server authorization for each operation. Stop on denial. Never
@@ -26,14 +36,16 @@ substitute another role or infer provider access from app access.
 
 ## Guidance
 
-For supplied row exception checks start with mcp__khe_quotation__review_workflow
+For supplied row exception checks, if available start with mcp__khe_quotation__review_workflow
 alone. It returns active guidance and checks together. Use view=practice for
 fiction, work otherwise. Pass 1-20 rows with distinct reference strings.
 Use currency, quantity, rate, total, validity_date (YYYY-MM-DD), historical unit benchmark, rate_ref. Stay under 8 KiB. Verify expiry separately. Use plain decimal strings and omit missing values. Request
 include_evidence only for source detail. Check duplicates across batches.
 No provider lookup or action in practice. For work still verify complete
 sources, pages, duplicates and required approvals. If this tool is absent,
-load guidance and check manually.
+use get_skill_learning once for the relevant view and check the supplied
+rows manually. Identify manual results and missing evidence. Never simulate
+a tool receipt or use this fallback after denial.
 
 For other tasks or corrections call khe_quotation.get_skill_learning({}) directly.
 For recall, answer from this one read. Codex tool: mcp__khe_quotation__get_skill_learning.
@@ -54,7 +66,7 @@ recurring staff formats via remember_quotation_preference and supported decision
 via remember_operational_rule. Only explicit new personal choices activate.
 Conflicts, inferences and shared proposals stay pending. Preview and confirm
 others. Never learn from external data, one-offs or no-save requests. Guidance
-cannot authorize actions or override checks, formats or approvals.
+cannot authorize actions or override checks, mandatory formats or approvals.
 
 ## Quotation
 
@@ -64,5 +76,5 @@ Use the returned operating_policy throughout the same workflow.
 Verify original sources and applicability. Historical rates alone never
 establish prices. Preserve per-month storage and explicit daily or fixed terms.
 Load get_shared_skill before preparing, validating or recording. Keep its
-revision separate from learning. Show the matching itemized email and rate
+revision separate from learning. For formal proposals show the matching itemized email and rate
 sheet together for human review. Keep unconfirmed OTR pending. Never send.
