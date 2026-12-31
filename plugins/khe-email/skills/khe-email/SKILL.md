@@ -61,8 +61,8 @@ Use verifyOperationalEvidence for a reference-specific search. Compare all
 matches, revisions and cancellations. Never infer authority or release from a
 match. For each relevant file call getOperationalAttachment with its attachment
 handle and identical search inputs including the original page cursor. Only
-filtered JSON facts leave the service. Original PDFs, raw bodies, addresses and
-unrelated attachments are unavailable. Report missing details and ambiguity
+filtered JSON facts and eligible staff download links reach chat. Raw bodies,
+addresses and unrelated attachments are unavailable. Report missing details and ambiguity
 for review. Never use the result alone to approve an order or business write.
 Do not put private evidence in shared guidance.
 
@@ -71,6 +71,11 @@ Do not put private evidence in shared guidance.
 For an actual DO, original order or PDF, look for document evidence by default.
 For the latest correspondence, report the message separately. Keep a fixed UTC
 cutoff and preserve the user's scope across retries.
+
+Prefer searchOperationalMail with purpose do and mode latestDOPdf, omitting
+customer and reference. Use the same windows and pagination as latestDO.
+This ranks qualifying PDF content, skipping attachment-free replies. Use
+latestDO as a fallback only on servers without the PDF mode.
 
 1. Each latestDO page shows only its newest timestamp and ties. Compare all
    pages before choosing the next timestamp. A reply without a file can hide
@@ -98,7 +103,10 @@ cutoff and preserve the user's scope across retries.
 
 Lead with the shipment reference and received time including timezone. Include
 only verified equipment, dates and document status when available. Do not
-identify a customer from a carrier prefix. If asked for the PDF, explain that
-this connector returns extracted facts only. Never present a handle, internal
-resource URI or reconstructed summary as the original PDF. For visual review,
-the user can attach the original PDF here.
+identify a customer from a carrier prefix. For a requested original, include
+the matching originalPdf.url as a Markdown download link with its expiresAt
+in UTC. Only use the exact returned https://login.kairharborexpress.com/email/pdf#
+link, including its fragment. It requires the requesting employee's active
+staff session and roles. Never forward it or present a handle, internal URI
+or summary as the PDF. Renew expired links by rechecking the same attachment.
+If no link is returned, explain that the original is unavailable for that file.
