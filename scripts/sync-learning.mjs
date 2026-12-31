@@ -3,7 +3,14 @@ const read=url=>readFileSync(url,'utf8').replaceAll('\r\n','\n')
 const check=process.argv.includes('--check')
 for(const app of ['do','invoice','portpro','extensiv','quotation']){
  const dir=new URL('../plugins/khe-'+app+'/skills/khe-'+app+'/',import.meta.url)
- const template=name=>read(new URL(name+'.md',import.meta.url)).trim().replaceAll('APP',app)
+ const fields={
+  do:'Use container, equipment_type, delivery_address, appointment (confirmed/unconfirmed/unknown)',
+  portpro:'Use load_reference, appointment (confirmed/unconfirmed/unknown), hold_status (active/released/unknown). Never infer release',
+  invoice:'Use purchase_order, currency, quantity, rate, total, rate_ref, activity_ref. Subtotals cover computable rows only',
+  quotation:'Use currency, quantity, rate, total, validity_date (YYYY-MM-DD), historical unit benchmark, rate_ref. Stay under 8 KiB. Verify expiry separately',
+  extensiv:'Use item, unit, ordered, received, quantity (physical count), lot, receipt, inventory_status and optional on_hand, allocated, available'
+ }
+ const template=name=>read(new URL(name+'.md',import.meta.url)).trim().replaceAll('APP',app).replace('ROWFIELDS',fields[app])
  const skill=new URL('SKILL.md',dir)
  const previous=read(skill)
  const guidance=template('guidance')

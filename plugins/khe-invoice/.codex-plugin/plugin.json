@@ -1,6 +1,6 @@
 {
   "name": "khe-invoice",
-  "version": "1.4.0-rc.9",
+  "version": "1.4.0-rc.10",
   "description": "Review signed terms, completed services and prior QuickBooks allocations before preparing invoices for A/R.",
   "mcpServers": "./.mcp.json",
   "skills": "./skills/",

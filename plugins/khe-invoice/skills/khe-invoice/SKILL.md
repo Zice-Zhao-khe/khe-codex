@@ -9,7 +9,16 @@ substitute another role or infer provider access from app access.
 
 ## Guidance
 
-Before work or corrections call khe_invoice.get_skill_learning({}) directly.
+For supplied row exception checks start with mcp__khe_invoice__review_workflow
+alone. It returns active guidance and checks together. Use view=practice for
+fiction, work otherwise. Pass 1-20 rows with distinct reference strings.
+Use purchase_order, currency, quantity, rate, total, rate_ref, activity_ref. Subtotals cover computable rows only. Use plain decimal strings and omit missing values. Request
+include_evidence only for source detail. Check duplicates across batches.
+No provider lookup or action in practice. For work still verify complete
+sources, pages, duplicates and required approvals. If this tool is absent,
+load guidance and check manually.
+
+For other tasks or corrections call khe_invoice.get_skill_learning({}) directly.
 For recall, answer from this one read. Codex tool: mcp__khe_invoice__get_skill_learning.
 Report outcomes and gaps concisely. If discovery is needed, resolve required tools once and invoke in the same
 step. Reuse definitions until session or catalog changes, never authorization.

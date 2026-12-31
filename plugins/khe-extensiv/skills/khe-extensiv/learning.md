@@ -35,7 +35,11 @@ lost or cannot fit safely, report the gap and pause dependent work.
 
 For a standing staff correction that matches the available choices exactly,
 use remember_operational_rule on this app with the latest base_revision.
-Select the field from the tool. Use missing, mismatch between sources,
+Select the field from the tool. Use document_type, document_revision,
+field_mapping, procedure_step or source_evidence for recurring staff checks.
+Keep specific mappings, exceptions and customer procedures in scoped
+proposals for review. Never retain source documents or use a rule to grant access.
+ Use missing, mismatch between sources,
 unconfirmed or duplicate as the condition. Choose review for manual review,
 clarify to recommend requesting clarification, reconcile to recommend
 checking the sources against each other or defer to recommend postponing
