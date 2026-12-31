@@ -1,6 +1,6 @@
 {
   "name": "khe-do",
-  "version": "1.0.0-rc.22",
+  "version": "1.0.0-rc.23",
   "description": "Review delivery orders and execute approved PortPro load creation, Google Sheets updates and Outlook notifications through connected plugins.",
   "mcpServers": "./.mcp.json",
   "skills": "./skills/",

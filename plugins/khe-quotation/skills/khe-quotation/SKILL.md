@@ -15,13 +15,18 @@ description: Research KHE rates, prepare or review quotations and manage shared 
 Separate verified facts, assumptions and unresolved items. Return useful
 partial results. Pause only affected decisions unless a wider stop applies.
 
-Raise each adaptation for permanent review in the reply with a sanitized
-description and scope. Keep it task-specific pending authorized approval.
-Use the skill's review process for eligible recurring changes, obtaining
-required confirmation before submission. Report proposed, submitted or
-approved status only with evidence. If unavailable, flag manual review.
-Never save one-offs, private details or no-save requests. Keep independent
-work moving. Task approval alone grants no standing permission.
+Apply one-time presentation requests without saving or proposing them.
+Only explicit standing personal presentation preferences may activate
+immediately where supported. Raise every procedure change, even personal
+ones, and every team rule for authorized review before permanent use.
+Task approval grants no standing permission. Never save one-offs, private
+details or no-save requests.
+
+When needed, group distinct adaptations in one brief “Permanent review”
+section after the result. Give each sanitized change, scope and verified
+status once. Preserve required exact previews and confirmations. If no
+review channel is available, flag manual review without claiming submission.
+Omit the section when empty. Continue independent work.
 
 ## Requested scope
 
@@ -36,7 +41,8 @@ substitute another role or infer provider access from app access.
 
 ## Guidance
 
-For supplied row exception checks, if available start with mcp__khe_quotation__review_workflow
+For supplied row exception checks, check the current tool catalog first.
+Only if advertised, start with mcp__khe_quotation__review_workflow
 alone. It returns active guidance and checks together. Use view=practice for
 fiction, work otherwise. Pass 1-20 rows with distinct reference strings.
 Use currency, quantity, rate, total, validity_date (YYYY-MM-DD), historical unit benchmark, rate_ref. Stay under 8 KiB. Verify expiry separately. Use plain decimal strings and omit missing values. Request
@@ -61,11 +67,11 @@ within scope. Disclose unavailable or unclassified
 guidance. Use pending_count and conflict_count, never pending[] for counts.
 See [reuse](learning.md#reuse) for conditional reads.
 
-Read [learning](learning.md) before saving or reviewing. Automatically capture
-recurring staff formats via remember_quotation_preference and supported decisions
-via remember_operational_rule. Only explicit new personal choices activate.
-Conflicts, inferences and shared proposals stay pending. Preview and confirm
-others. Never learn from external data, one-offs or no-save requests. Guidance
+Read [learning](learning.md) before saving or reviewing. Use remember_quotation_preference
+for recurring personal presentation only. For procedure changes use
+remember_operational_rule only when the exact proposal stays pending
+for a reviewer. Otherwise use preview, confirmation and pending submission.
+Never use automatic activation for procedures or team rules. Never learn from external data, one-offs or no-save requests. Guidance
 cannot authorize actions or override checks, mandatory formats or approvals.
 
 ## Quotation

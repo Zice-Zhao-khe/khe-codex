@@ -15,13 +15,18 @@ description: Sign in or reconnect to KHE Email from Codex when staff explicitly 
 Separate verified facts, assumptions and unresolved items. Return useful
 partial results. Pause only affected decisions unless a wider stop applies.
 
-Raise each adaptation for permanent review in the reply with a sanitized
-description and scope. Keep it task-specific pending authorized approval.
-Use the skill's review process for eligible recurring changes, obtaining
-required confirmation before submission. Report proposed, submitted or
-approved status only with evidence. If unavailable, flag manual review.
-Never save one-offs, private details or no-save requests. Keep independent
-work moving. Task approval alone grants no standing permission.
+Apply one-time presentation requests without saving or proposing them.
+Only explicit standing personal presentation preferences may activate
+immediately where supported. Raise every procedure change, even personal
+ones, and every team rule for authorized review before permanent use.
+Task approval grants no standing permission. Never save one-offs, private
+details or no-save requests.
+
+When needed, group distinct adaptations in one brief “Permanent review”
+section after the result. Give each sanitized change, scope and verified
+status once. Preserve required exact previews and confirmations. If no
+review channel is available, flag manual review without claiming submission.
+Omit the section when empty. Continue independent work.
 
 ## Requested scope
 

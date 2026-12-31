@@ -4,10 +4,10 @@ Read scoped get_skill_learning before work and on corrections. Check the current
 revision and apply relevant active preferences only within this service and
 authorized scope. Disclose unavailable or unclassified guidance. Mandatory formats, evidence, approvals and operational safeguards prevail.
 Current requests override learned defaults. For adaptations distinguish
-one-time use from explicit standing decisions. Apply the automatic paths
-below only within their defined scope. For eligible changes outside them,
+one-time use from explicit standing decisions. Only personal presentation can activate
+immediately. For changes requiring review outside the pending tool path,
 preview the sanitized proposal, obtain confirmation and submit for review.
-Report pending status until authorized approval is verified.
+Report pending only after verifying submission. Confirm approval before reuse.
 For a recurring personal summary format from staff, automatically call
 remember_portpro_preference with base_revision, preference and intent.
 Use layout.table or layout.bullets, detail.concise or detail.expanded,
@@ -37,9 +37,13 @@ lost or cannot fit safely, report the gap and pause dependent work.
 
 ## Operational corrections and recurring rules
 
-For a standing staff correction that matches the available choices exactly,
-use remember_operational_rule on this app with the latest base_revision.
-Select the field from the tool. Use document_type, document_revision,
+For a recurring procedure change, including a personal one, require a
+separate authorized review. Use remember_operational_rule with the latest
+base_revision only when the correction matches exactly and the service
+guarantees pending review for that scope. Explicit personal decisions can
+auto-activate there, so use the confirmed pending proposal path for them.
+Never change audience or intent to force a pending result. If no pending
+path exists, flag manual review without saving. Select the field from the tool. Use document_type, document_revision,
 field_mapping, procedure_step or source_evidence for recurring staff checks.
 Keep specific mappings, exceptions and customer procedures in scoped
 proposals for review. Never retain source documents or use a rule to grant access.
@@ -55,8 +59,7 @@ for real procedures. Never apply practice rules to real work or vice versa.
 Use personal for individual choices and company only for an explicit team
 proposal. Never generalize customer instructions. Use explicit for a clear
 standing direction, observation for an inferred pattern and conflict when
-incompatible. Use the same field and condition for replacements. Only an
-explicit personal rule in a free scope activates automatically. Check the
+incompatible. Use the same field and condition for replacements. Check the
 receipt, reload active guidance and verify pending decisions through history.
 Leave conflicts pending for authorized review and retain the active rule.
 Never resolve them automatically. Confirm any unsupported proposal through

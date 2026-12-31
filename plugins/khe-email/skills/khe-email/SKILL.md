@@ -15,13 +15,18 @@ description: Find the latest delivery order or DO PDF across customers, or look 
 Separate verified facts, assumptions and unresolved items. Return useful
 partial results. Pause only affected decisions unless a wider stop applies.
 
-Raise each adaptation for permanent review in the reply with a sanitized
-description and scope. Keep it task-specific pending authorized approval.
-Use the skill's review process for eligible recurring changes, obtaining
-required confirmation before submission. Report proposed, submitted or
-approved status only with evidence. If unavailable, flag manual review.
-Never save one-offs, private details or no-save requests. Keep independent
-work moving. Task approval alone grants no standing permission.
+Apply one-time presentation requests without saving or proposing them.
+Only explicit standing personal presentation preferences may activate
+immediately where supported. Raise every procedure change, even personal
+ones, and every team rule for authorized review before permanent use.
+Task approval grants no standing permission. Never save one-offs, private
+details or no-save requests.
+
+When needed, group distinct adaptations in one brief “Permanent review”
+section after the result. Give each sanitized change, scope and verified
+status once. Preserve required exact previews and confirmations. If no
+review channel is available, flag manual review without claiming submission.
+Omit the section when empty. Continue independent work.
 
 ## Requested scope
 
@@ -77,7 +82,7 @@ Distinguish the latest message from a new order, revision or cancellation.
 
 For targeted searches use searchOperationalMail with purpose do, invoice or quotation and a precise
 business reference such as an MBL, container or shipment ID. Include customer
-only when a known value appears on the document. Customer-only searches match
+when requested. If its exact value is unclear, clarify before searching. Customer-only searches match
 structured subjects only. Use UTC start inclusive and end exclusive in
 YYYY-MM-DDTHH:mm:ssZ, at most 24 hours at once. Iterate the agreed period.
 Repeat the same query with cursor set to nextCursor until null. Preserve each
@@ -100,6 +105,15 @@ For an actual DO, original order or PDF, look for document evidence by default.
 For the latest correspondence, report the message separately. Keep a fixed UTC
 cutoff and preserve the user's scope across retries.
 
+For a specified customer or reference, use targeted search without mode.
+Keep every supplied filter and time boundary through pagination, retries,
+verification, attachment retrieval and link renewal. For customer-only
+searches verify each matching reference with the same customer. Check
+revisions, ties and cancellations and require matching PDF content.
+If a tool cannot honor the scope, report the gap and stop that lookup.
+Never fall back to cross-customer discovery for a targeted request.
+
+Only for an unfiltered latest PDF across customers use the following steps.
 When the connected tool advertises it, prefer searchOperationalMail with purpose do and mode latestDOPdf, omitting
 customer and reference. Use the same windows and pagination as latestDO.
 This ranks qualifying PDF content, skipping attachment-free replies. Use

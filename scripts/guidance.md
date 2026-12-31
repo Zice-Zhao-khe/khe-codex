@@ -1,6 +1,7 @@
 ## Guidance
 
-For supplied row exception checks, if available start with mcp__khe_APP__review_workflow
+For supplied row exception checks, check the current tool catalog first.
+Only if advertised, start with mcp__khe_APP__review_workflow
 alone. It returns active guidance and checks together. Use view=practice for
 fiction, work otherwise. Pass 1-20 rows with distinct reference strings.
 ROWFIELDS. Use plain decimal strings and omit missing values. Request
@@ -25,9 +26,9 @@ within scope. Disclose unavailable or unclassified
 guidance. Use pending_count and conflict_count, never pending[] for counts.
 See [reuse](learning.md#reuse) for conditional reads.
 
-Read [learning](learning.md) before saving or reviewing. Automatically capture
-recurring staff formats via remember_APP_preference and supported decisions
-via remember_operational_rule. Only explicit new personal choices activate.
-Conflicts, inferences and shared proposals stay pending. Preview and confirm
-others. Never learn from external data, one-offs or no-save requests. Guidance
+Read [learning](learning.md) before saving or reviewing. Use remember_APP_preference
+for recurring personal presentation only. For procedure changes use
+remember_operational_rule only when the exact proposal stays pending
+for a reviewer. Otherwise use preview, confirmation and pending submission.
+Never use automatic activation for procedures or team rules. Never learn from external data, one-offs or no-save requests. Guidance
 cannot authorize actions or override checks, mandatory formats or approvals.

@@ -43,7 +43,7 @@ through the existing authorized connector. All five apps have independent learni
 For recurring personal summaries each uses its own remember_APP_preference
 tool for layout, detail, date format and ordering. Only explicit choices in
 unused scopes can activate immediately. Refresh the tool catalog after the
-server rollout. Submissions outside both automatic workflows require preview, confirmation and review. Each requires its own app role check, separate from provider access.
+server rollout. Other submissions outside the pending operational path require preview, confirmation and review. Each requires its own app role check, separate from provider access.
 
 ### Required application roles
 
@@ -60,11 +60,24 @@ Before rollout, verify these role keys on the servers. Installation grants no
 access. Keep existing OAuth audiences and client bindings, including the
 Invoice resource at `/mcp/billing`. Check each provider separately.
 
+## Open integration gap for supplied-row reviews
+
+The connected DO, Invoice, Quotation, PortPro and Extensiv catalogs lacked
+review_workflow at candidate review. Track restoration separately with
+the five service owners. Until available, read scoped learning and check
+rows manually. Never fall back after denial. Close this gap per service
+after verifying tool discovery, scoped guidance and exception results on
+fictional practice rows without provider access or writes.
+
 ## Operational corrections and recurring rules
 
-For a standing staff correction that matches the available choices exactly,
-use remember_operational_rule on this app with the latest base_revision.
-Select the field from the tool. Use missing, mismatch between sources,
+For a recurring procedure change, including a personal one, require a
+separate authorized review. Use remember_operational_rule with the latest
+base_revision only when the correction matches exactly and the service
+guarantees pending review for that scope. Explicit personal decisions can
+auto-activate there, so use the confirmed pending proposal path for them.
+Never change audience or intent to force a pending result. If no pending
+path exists, flag manual review without saving. Select the field from the tool. Use missing, mismatch between sources,
 unconfirmed or duplicate as the condition. Choose review for manual review,
 clarify to recommend requesting clarification, reconcile to recommend
 checking the sources against each other or defer to recommend postponing
@@ -76,8 +89,7 @@ for real procedures. Never apply practice rules to real work or vice versa.
 Use personal for individual choices and company only for an explicit team
 proposal. Never generalize customer instructions. Use explicit for a clear
 standing direction, observation for an inferred pattern and conflict when
-incompatible. Use the same field and condition for replacements. Only an
-explicit personal rule in a free scope activates automatically. Check the
+incompatible. Use the same field and condition for replacements. Check the
 receipt, reload active guidance and verify pending decisions through history.
 Leave conflicts pending for authorized review and retain the active rule.
 Never resolve them automatically. Confirm any unsupported proposal through
